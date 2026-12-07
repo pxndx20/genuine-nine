@@ -6,7 +6,21 @@
   <title>Portal Anak Lorong • Gedung C1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { darkMode: 'class' }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            night: {
+              bg: '#0B1120',
+              card: '#131C31',
+              elevated: '#1B263F',
+              border: '#24324F'
+            }
+          }
+        }
+      }
+    }
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -14,7 +28,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    .safe-bottom { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
+    .safe-bottom { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -22,40 +36,40 @@
     .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
   </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors duration-200">
+<body class="bg-slate-50 dark:bg-night-bg text-slate-900 dark:text-slate-100 antialiased transition-colors duration-200">
 
-  <div class="max-w-md mx-auto min-h-screen bg-slate-50 dark:bg-slate-950 shadow-sm relative flex flex-col">
+  <div class="max-w-md mx-auto min-h-screen bg-slate-50 dark:bg-night-bg shadow-sm relative flex flex-col">
 
     <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 px-4 py-3.5 flex items-center justify-between">
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-night-card/90 backdrop-blur-md border-b border-slate-100 dark:border-night-border px-4 py-3.5 flex items-center justify-between">
       <div>
         <div class="flex items-center gap-2">
-          <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Asrama PKU • Gedung C1</span>
         </div>
-        <h1 class="text-lg font-extrabold tracking-tight leading-tight">Portal Anak Lorong</h1>
+        <h1 class="text-lg font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">Portal Anak Lorong</h1>
       </div>
 
       <div class="flex items-center gap-1.5">
-        <!-- Tombol Mode Bendahara (PIN) -->
+        <!-- Mode Bendahara -->
         <button onclick="toggleBendaharaMode()" id="btn-bendahara" title="Mode Bendahara"
-          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition active:scale-95">
-          <svg id="icon-lock" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          class="p-2 rounded-xl bg-slate-100 dark:bg-night-elevated text-slate-600 dark:text-slate-300 border border-transparent dark:border-night-border hover:text-indigo-600 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
           </svg>
         </button>
 
-        <!-- Tombol Dark Mode -->
+        <!-- Dark Mode Toggle -->
         <button onclick="toggleDarkMode()" title="Ganti Tema Gelap/Terang"
-          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 transition active:scale-95">
-          <svg id="icon-theme" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          class="p-2 rounded-xl bg-slate-100 dark:bg-night-elevated text-slate-600 dark:text-amber-300 border border-transparent dark:border-night-border transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
 
-        <!-- Tombol Refresh -->
+        <!-- Refresh -->
         <button onclick="fetchData(true)" id="btn-refresh" title="Sinkronkan Data"
-          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition active:scale-95">
+          class="p-2 rounded-xl bg-slate-100 dark:bg-night-elevated text-slate-600 dark:text-slate-300 border border-transparent dark:border-night-border hover:text-indigo-600 transition active:scale-95">
           <svg id="icon-refresh" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
@@ -63,10 +77,10 @@
       </div>
     </header>
 
-    <!-- Banner Status Bendahara / Loading / Error -->
-    <div id="bendahara-banner" class="hidden bg-amber-500 text-slate-950 text-[11px] font-bold px-4 py-1 flex items-center justify-between">
+    <!-- Status Banners -->
+    <div id="bendahara-banner" class="hidden bg-amber-400 text-slate-950 text-[11px] font-bold px-4 py-1.5 flex items-center justify-between">
       <span>🔓 Mode Bendahara Aktif (Bukti & Pengeluaran Terbuka)</span>
-      <button onclick="logoutBendahara()" class="underline">Kunci</button>
+      <button onclick="logoutBendahara()" class="underline font-extrabold">Kunci</button>
     </div>
     <div id="loading-bar" class="hidden bg-indigo-600 text-white text-xs font-medium px-4 py-1.5 flex items-center justify-between">
       <span>Menyinkronkan data lorong...</span>
@@ -78,55 +92,62 @@
     </div>
 
     <!-- Main Content -->
-    <main class="flex-1 px-4 pt-4 safe-bottom space-y-5">
+    <main class="flex-1 px-4 pt-4 safe-bottom space-y-4">
 
       <!-- ==================== TAB 1: BERANDA ==================== -->
       <section id="tab-beranda" class="space-y-4 animate-fade">
         
         <div class="grid grid-cols-2 gap-3">
-          <!-- Widget Galon -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <!-- Widget Galon + Link Pesan Galon -->
+          <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-2">
-                <span class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                <span class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
                   </svg>
                 </span>
-                <span id="badge-galon" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">Memuat</span>
+                <span id="badge-galon" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-night-elevated text-slate-500 dark:text-slate-400">Memuat</span>
               </div>
               <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Stok Galon Lorong</p>
-              <h2 class="text-xl font-extrabold mt-0.5"><span id="val-galon-stok">...</span> <span class="text-xs font-semibold text-slate-400">Galon</span></h2>
+              <h2 class="text-xl font-extrabold mt-0.5 text-slate-900 dark:text-white"><span id="val-galon-stok">...</span> <span class="text-xs font-semibold text-slate-400">Galon</span></h2>
               <p id="val-galon-meta" class="text-[10px] text-slate-400 mt-1 truncate">Memuat...</p>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-50 dark:border-slate-800 flex gap-1.5">
-              <button onclick="openModal('modal-galon-habis')" class="flex-1 py-1.5 px-2 rounded-lg bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-600 dark:text-rose-400 text-[11px] font-bold transition active:scale-95">
-                Habis (-1)
-              </button>
-              <button onclick="openModal('modal-galon-restock')" class="py-1.5 px-2.5 rounded-lg bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 text-sky-600 dark:text-sky-400 text-[11px] font-bold transition active:scale-95">
-                +Isi
-              </button>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-night-border space-y-1.5">
+              <div class="flex gap-1.5">
+                <button onclick="openModal('modal-galon-habis')" class="flex-1 py-1.5 px-2 rounded-lg bg-rose-50 dark:bg-rose-950/70 hover:bg-rose-100 text-rose-600 dark:text-rose-300 text-[11px] font-bold transition active:scale-95">
+                  Habis (-1)
+                </button>
+                <button onclick="openModal('modal-galon-restock')" class="py-1.5 px-2.5 rounded-lg bg-sky-50 dark:bg-sky-950/70 hover:bg-sky-100 text-sky-600 dark:text-sky-300 text-[11px] font-bold transition active:scale-95">
+                  +Isi
+                </button>
+              </div>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfLEMeSqfKZ6teAcF4Gs09QQewlm2r68cbffjAEl1NX0RT0PA/viewform" target="_blank"
+                class="block text-center w-full py-1.5 px-2 rounded-lg bg-indigo-50 dark:bg-night-elevated hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[10px] font-extrabold border border-indigo-100/60 dark:border-night-border transition">
+                🛒 Pesan Galon
+              </a>
             </div>
           </div>
 
-          <!-- Widget Setrika (Dengan Auto-Reminder Merah > 2.5 Jam) -->
-          <div id="card-home-setrika" class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between transition-colors">
+          <!-- Widget Setrika (Durasi + Rentang Waktu + Riwayat Terakhir Saat Tersedia) -->
+          <div id="card-home-setrika" class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border shadow-xs flex flex-col justify-between transition-colors">
             <div>
               <div class="flex items-center justify-between mb-2">
-                <span id="icon-home-setrika" class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <span class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                   </svg>
                 </span>
-                <span id="badge-setrika" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">Memuat</span>
+                <span id="badge-setrika" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-night-elevated text-slate-500 dark:text-slate-400">Memuat</span>
               </div>
               <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Posisi Setrika</p>
-              <h2 id="val-setrika-lokasi" class="text-lg font-extrabold mt-0.5 truncate">...</h2>
-              <p id="val-setrika-durasi" class="text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-0.5 truncate"></p>
-              <p id="val-setrika-meta" class="text-[10px] text-slate-400 truncate">Memuat...</p>
+              <h2 id="val-setrika-lokasi" class="text-lg font-extrabold mt-0.5 text-slate-900 dark:text-white truncate">...</h2>
+              <p id="val-setrika-durasi" class="text-[10px] font-bold text-amber-600 dark:text-amber-300 mt-0.5 truncate"></p>
+              <p id="val-setrika-meta" class="text-[10px] text-slate-400 mt-0.5 line-clamp-2 leading-snug">Memuat...</p>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-50 dark:border-slate-800">
-              <button onclick="openModalSetrika()" id="btn-home-setrika" class="w-full py-1.5 px-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold transition active:scale-95">
+            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-night-border">
+              <button onclick="openModalSetrika()" id="btn-home-setrika" class="w-full py-1.5 px-2 rounded-lg bg-indigo-50 dark:bg-night-elevated text-indigo-600 dark:text-indigo-300 border border-transparent dark:border-night-border text-[11px] font-bold transition active:scale-95">
                 Pinjam / Kembalikan
               </button>
             </div>
@@ -134,7 +155,7 @@
         </div>
 
         <!-- Ringkasan Kas Cepat -->
-        <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-4 text-white shadow-sm flex items-center justify-between">
+        <div class="bg-gradient-to-br from-indigo-600 to-violet-700 dark:from-indigo-700 dark:to-slate-900 rounded-2xl p-4 text-white shadow-sm border border-transparent dark:border-indigo-500/30 flex items-center justify-between">
           <div>
             <p class="text-xs text-indigo-100 font-medium">Total Saldo Kas Lorong</p>
             <h3 id="home-saldo-kas" class="text-2xl font-extrabold tracking-tight mt-0.5">Memuat...</h3>
@@ -145,12 +166,12 @@
           </button>
         </div>
 
-        <!-- Tombol Cepat Kotak Aduan / Curhat / Darurat Sakit -->
-        <button onclick="openModal('modal-aduan')" class="w-full bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 flex items-center justify-between transition active:scale-[0.99]">
+        <!-- Tombol Cepat Kotak Aduan / Curhat / Sakit -->
+        <button onclick="openModal('modal-aduan')" class="w-full bg-white dark:bg-night-card hover:bg-slate-50 dark:hover:bg-night-elevated border border-slate-100 dark:border-night-border rounded-2xl p-3.5 flex items-center justify-between transition active:scale-[0.99]">
           <div class="flex items-center gap-3 text-left">
-            <span class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center text-base">🩺</span>
+            <span class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/80 text-rose-600 dark:text-rose-300 flex items-center justify-center text-base">🩺</span>
             <div>
-              <h4 class="text-xs font-extrabold">Butuh Bantuan / Lapor Fasilitas / Curhat</h4>
+              <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">Butuh Bantuan / Lapor Fasilitas / Curhat</h4>
               <p class="text-[11px] text-slate-500 dark:text-slate-400">Lapor sakit, kamar rusak, atau curhat anonim ke SR</p>
             </div>
           </div>
@@ -160,7 +181,7 @@
         <!-- Timeline Kegiatan -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between px-1">
-            <h3 class="text-sm font-extrabold">Timeline Kegiatan</h3>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Timeline Kegiatan</h3>
             <span class="text-[11px] font-semibold text-slate-400">Agenda Terdekat</span>
           </div>
           <div id="list-timeline" class="space-y-2.5"></div>
@@ -169,23 +190,23 @@
 
       <!-- ==================== TAB 2: KAS & GALON ==================== -->
       <section id="tab-kas" class="hidden space-y-4 animate-fade">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-xs space-y-3">
+        <div class="bg-white dark:bg-night-card rounded-2xl p-4 border border-slate-100 dark:border-night-border shadow-xs space-y-3">
           <div>
             <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Saldo Kas Terkini</p>
-            <h2 id="kas-saldo-total" class="text-2xl font-extrabold mt-0.5">Memuat...</h2>
+            <h2 id="kas-saldo-total" class="text-2xl font-extrabold mt-0.5 text-slate-900 dark:text-white">Memuat...</h2>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <button onclick="openModalBayarKas()" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl text-xs font-bold shadow-xs transition active:scale-95">
               + Bayar Kas (Masuk)
             </button>
-            <button onclick="openModalPengeluaranProtected()" class="bg-rose-50 dark:bg-rose-950/70 hover:bg-rose-100 text-rose-700 dark:text-rose-400 py-2.5 px-3 rounded-xl text-xs font-bold transition active:scale-95">
+            <button onclick="openModalPengeluaranProtected()" class="bg-rose-50 dark:bg-rose-950/70 hover:bg-rose-100 text-rose-700 dark:text-rose-300 border border-transparent dark:border-rose-900/50 py-2.5 px-3 rounded-xl text-xs font-bold transition active:scale-95">
               🔒 Pengeluaran Kas
             </button>
           </div>
 
-          <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-            <button onclick="setKasSubtab('belum')" id="subtab-belum" class="py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs transition">
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-night-bg p-1 rounded-xl border border-transparent dark:border-night-border">
+            <button onclick="setKasSubtab('belum')" id="subtab-belum" class="py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-night-elevated text-slate-900 dark:text-white shadow-2xs transition">
               Belum (<span id="count-belum">0</span>)
             </button>
             <button onclick="setKasSubtab('lunas')" id="subtab-lunas" class="py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 transition">
@@ -202,17 +223,17 @@
 
       <!-- ==================== TAB 3: SETRIKA & RIWAYAT ==================== -->
       <section id="tab-setrika" class="hidden space-y-4 animate-fade">
-        <div id="card-detail-setrika" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 shadow-xs text-center space-y-3">
-          <div id="icon-detail-setrika" class="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
+        <div class="bg-white dark:bg-night-card rounded-2xl p-5 border border-slate-100 dark:border-night-border shadow-xs text-center space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
             </svg>
           </div>
           <div>
             <span id="setrika-detail-badge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 mb-1">Status</span>
-            <h2 id="setrika-detail-lokasi" class="text-2xl font-extrabold">-</h2>
+            <h2 id="setrika-detail-lokasi" class="text-2xl font-extrabold text-slate-900 dark:text-white">-</h2>
             <p id="setrika-detail-durasi" class="text-xs font-extrabold text-rose-600 dark:text-rose-400 mt-1"></p>
-            <p id="setrika-detail-peminjam" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">-</p>
+            <p id="setrika-detail-peminjam" class="text-xs text-slate-600 dark:text-slate-300 mt-1 font-medium">-</p>
             <p id="setrika-detail-waktu" class="text-[11px] text-slate-400 mt-0.5">-</p>
           </div>
 
@@ -220,7 +241,7 @@
             <button onclick="openModalSetrika()" id="btn-tab-setrika" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition active:scale-95">
               Pinjam Setrika
             </button>
-            <a id="btn-wa-peminjam-setrika" href="#" target="_blank" class="hidden w-full py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 text-xs font-bold transition block">
+            <a id="btn-wa-peminjam-setrika" href="#" target="_blank" class="hidden w-full py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-transparent dark:border-emerald-900/50 text-xs font-bold transition block">
               💬 Chat WA Peminjam Saat Ini
             </a>
           </div>
@@ -228,7 +249,7 @@
 
         <!-- Riwayat Peminjaman Setrika -->
         <div class="space-y-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">Riwayat Peminjaman Terakhir</h3>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">Riwayat Pemakaian Setrika</h3>
           <div id="list-riwayat-setrika" class="space-y-2"></div>
         </div>
       </section>
@@ -237,7 +258,7 @@
       <section id="tab-anggota" class="hidden space-y-3 animate-fade">
         
         <!-- Highlight Kartu SR Lorong (Muhamad Farhan Samsuri) -->
-        <div id="card-highlight-sr" class="bg-gradient-to-r from-indigo-600 to-violet-700 rounded-2xl p-4 text-white shadow-sm flex items-center justify-between gap-3">
+        <div class="bg-gradient-to-r from-indigo-600 to-violet-700 dark:from-indigo-700 dark:to-night-elevated rounded-2xl p-4 text-white shadow-sm border border-transparent dark:border-indigo-500/30 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md">⭐ Senior Resident Lorong 9</span>
             <h3 id="sr-nama" class="text-sm font-extrabold mt-1 truncate">Muhamad Farhan Samsuri</h3>
@@ -251,7 +272,7 @@
         <!-- Search -->
         <div class="relative">
           <input type="text" id="search-anggota" oninput="renderAnggota()" placeholder="Cari nama, kamar, atau prodi..."
-            class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium focus:outline-none focus:border-indigo-500">
+            class="w-full bg-white dark:bg-night-card border border-slate-200 dark:border-night-border rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500">
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
@@ -263,7 +284,7 @@
     </main>
 
     <!-- Bottom Navigation -->
-    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-100 dark:border-slate-800">
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-night-card/95 backdrop-blur-md border-t border-slate-100 dark:border-night-border">
       <div class="max-w-md mx-auto grid grid-cols-4 py-2 px-2">
         <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn flex flex-col items-center gap-1 py-1 text-indigo-600 dark:text-indigo-400">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -298,15 +319,15 @@
     <!-- ==================== MODALS ==================== -->
 
     <!-- Modal PIN Bendahara -->
-    <div id="modal-pin" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-xs rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-slate-800">
+    <div id="modal-pin" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-night-card w-full max-w-xs rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold">Masukkan PIN Bendahara</h3>
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Masukkan PIN Bendahara</h3>
           <button onclick="closeModal('modal-pin')" class="text-slate-400 p-1">✕</button>
         </div>
         <form onsubmit="submitPinBendahara(event)" class="space-y-3">
           <input type="password" id="input-pin-bendahara" inputmode="numeric" placeholder="••••" required
-            class="w-full text-center tracking-widest text-lg font-extrabold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5">
+            class="w-full text-center tracking-widest text-lg font-extrabold bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl py-2.5 text-slate-900 dark:text-white">
           <button type="submit" id="btn-cek-pin" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
             Buka Akses Bendahara
           </button>
@@ -315,17 +336,17 @@
     </div>
 
     <!-- Modal Aduan / Curhat / Lapor Sakit -->
-    <div id="modal-aduan" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-slate-800">
+    <div id="modal-aduan" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold">Kotak Bantuan, Aduan & Curhat</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Kotak Bantuan, Aduan & Curhat</h3>
           <button onclick="closeModal('modal-aduan')" class="text-slate-400 p-1">✕</button>
         </div>
 
         <form onsubmit="submitAduan(event)" class="space-y-3">
           <div>
-            <label class="block text-xs font-bold mb-1">Kategori</label>
-            <select id="select-aduan-kategori" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold">
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Kategori</label>
+            <select id="select-aduan-kategori" required class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-white">
               <option value="Sakit / Butuh Bantuan">🩺 Sakit / Butuh Bantuan Segera</option>
               <option value="Kerusakan Fasilitas">🔧 Kerusakan Fasilitas Kamar/Lorong</option>
               <option value="Keluhan Fasilitas">📢 Keluhan Kebersihan / Fasilitas</option>
@@ -334,22 +355,22 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold mb-1">Pengirim (Bisa Anonim)</label>
-            <select id="select-aduan-pengirim" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold">
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Pengirim (Bisa Anonim)</label>
+            <select id="select-aduan-pengirim" class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-white">
               <option value="Anonim">🕵️ Kirim sebagai Anonim</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs font-bold mb-1">Detail Pesan / Keluhan</label>
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Detail Pesan / Keluhan</label>
             <textarea id="input-aduan-pesan" rows="3" placeholder="Ceritakan kondisi, nomor kamar yang rusak, atau curhatanmu..." required
-              class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs"></textarea>
+              class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl p-3 text-xs text-slate-900 dark:text-white"></textarea>
           </div>
 
           <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
             Kirim Laporan / Pesan
           </button>
-          <a id="aduan-wa-sr" href="#" target="_blank" class="block text-center w-full py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 text-xs font-bold">
+          <a id="aduan-wa-sr" href="#" target="_blank" class="block text-center w-full py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-xs font-bold">
             🚨 Kondisi Darurat / Sakit? Chat WA SR Sekarang
           </a>
         </form>
@@ -357,30 +378,30 @@
     </div>
 
     <!-- Modal Bayar Kas -->
-    <div id="modal-bayar-kas" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-slate-800">
+    <div id="modal-bayar-kas" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold">Konfirmasi Bayar Kas</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Konfirmasi Bayar Kas</h3>
           <button onclick="closeModal('modal-bayar-kas')" class="text-slate-400 p-1">✕</button>
         </div>
         <form onsubmit="submitBayarKas(event)" class="space-y-3">
           <div>
-            <label class="block text-xs font-bold mb-1">Pilih Nama / Kamar</label>
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Pilih Nama / Kamar</label>
             <select id="select-bayar-anggota" onchange="autoFillNominalKas()" required
-              class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold">
+              class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-white">
               <option value="">-- Pilih Penghuni --</option>
             </select>
             <p id="info-tunggakan-pilih" class="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold mt-1"></p>
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Nominal Bayar (Rp)</label>
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Nominal Bayar (Rp)</label>
             <input type="number" id="input-bayar-nominal" value="5000" min="1000" step="500" required
-              class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold">
+              class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white">
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Upload Bukti Transfer / QRIS</label>
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Upload Bukti Transfer / QRIS</label>
             <input type="file" id="input-bayar-file" accept="image/*" required
-              class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700">
+              class="w-full text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 dark:file:bg-indigo-950 file:text-indigo-700 dark:file:text-indigo-300">
           </div>
           <button type="submit" id="btn-submit-kas" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
             Kirim Bukti & Tandai Lunas
@@ -390,27 +411,27 @@
     </div>
 
     <!-- Modal Pengeluaran Kas -->
-    <div id="modal-pengeluaran" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-slate-800">
+    <div id="modal-pengeluaran" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold">Catat Pengeluaran Kas</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Catat Pengeluaran Kas</h3>
           <button onclick="closeModal('modal-pengeluaran')" class="text-slate-400 p-1">✕</button>
         </div>
         <form onsubmit="submitPengeluaran(event)" class="space-y-3">
           <div>
-            <label class="block text-xs font-bold mb-1">Keperluan / Keterangan</label>
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Keperluan / Keterangan</label>
             <input type="text" id="input-keluar-ket" placeholder="Contoh: Beli sapu & pel lorong" required
-              class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold">
+              class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-white">
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Nominal Keluar (Rp)</label>
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Nominal Keluar (Rp)</label>
             <input type="number" id="input-keluar-nominal" placeholder="15000" min="500" step="500" required
-              class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold">
+              class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white">
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Foto Nota / Struk (Opsional)</label>
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Foto Nota / Struk (Opsional)</label>
             <input type="file" id="input-keluar-file" accept="image/*"
-              class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-50 file:text-rose-700">
+              class="w-full text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-50 dark:file:bg-rose-950 file:text-rose-700 dark:file:text-rose-300">
           </div>
           <button type="submit" id="btn-submit-keluar" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
             Simpan Pengeluaran & Potong Saldo
@@ -420,36 +441,36 @@
     </div>
 
     <!-- Modal Galon Habis -->
-    <div id="modal-galon-habis" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade text-center border border-slate-100 dark:border-slate-800">
-        <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950 text-rose-600 mx-auto flex items-center justify-center text-xl">💧</div>
+    <div id="modal-galon-habis" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade text-center border border-slate-100 dark:border-night-border">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/80 text-rose-600 mx-auto flex items-center justify-center text-xl">💧</div>
         <div>
-          <h3 class="text-base font-extrabold">Galon Lorong Sudah Habis?</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Galon Lorong Sudah Habis?</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Stok galon cadangan lorong akan langsung dikurangi <b>1 galon</b>.</p>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button onclick="closeModal('modal-galon-habis')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
+          <button onclick="closeModal('modal-galon-habis')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-night-elevated text-slate-700 dark:text-slate-300 text-xs font-bold">Batal</button>
           <button onclick="submitGalonHabis()" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Ya, Kurangi (-1)</button>
         </div>
       </div>
     </div>
 
     <!-- Modal Galon Restock -->
-    <div id="modal-galon-restock" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-slate-800">
+    <div id="modal-galon-restock" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold">Tambah Stok Galon Lorong</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Tambah Stok Galon Lorong</h3>
           <button onclick="closeModal('modal-galon-restock')" class="text-slate-400 p-1">✕</button>
         </div>
         <form onsubmit="submitGalonRestock(event)" class="space-y-3">
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-xs font-bold mb-1">Jumlah Galon</label>
-              <input type="number" id="input-restock-jumlah" value="2" min="1" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold">
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Jumlah Galon</label>
+              <input type="number" id="input-restock-jumlah" value="2" min="1" required class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1">Total Biaya Kas (Rp)</label>
-              <input type="number" id="input-restock-biaya" value="12000" min="0" step="1000" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold">
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Total Biaya Kas (Rp)</label>
+              <input type="number" id="input-restock-biaya" value="12000" min="0" step="1000" required class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
             </div>
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-sky-600 text-white text-xs font-extrabold">
@@ -459,20 +480,32 @@
       </div>
     </div>
 
-    <!-- Modal Setrika -->
-    <div id="modal-setrika" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-slate-800">
+    <!-- Modal Setrika (Dengan Rentang Waktu: Dari Kapan Sampai Kapan) -->
+    <div id="modal-setrika" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
-          <h3 id="modal-setrika-title" class="text-base font-extrabold">Pinjam Setrika</h3>
+          <h3 id="modal-setrika-title" class="text-base font-extrabold text-slate-900 dark:text-white">Pinjam Setrika</h3>
           <button onclick="closeModal('modal-setrika')" class="text-slate-400 p-1">✕</button>
         </div>
 
         <form id="form-setrika-pinjam" onsubmit="submitSetrikaPinjam(event)" class="space-y-3">
           <div>
-            <label class="block text-xs font-bold mb-1">Pilih Peminjam & Kamar</label>
-            <select id="select-setrika-anggota" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold">
+            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Pilih Peminjam & Kamar</label>
+            <select id="select-setrika-anggota" required class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-white">
               <option value="">-- Pilih Nama & Kamar --</option>
             </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Dari Jam</label>
+              <input type="time" id="input-setrika-mulai" required
+                class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Estimasi Selesai</label>
+              <input type="time" id="input-setrika-selesai" required
+                class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+            </div>
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
             Konfirmasi Pinjam Setrika
@@ -480,12 +513,12 @@
         </form>
 
         <div id="box-setrika-dipakai" class="hidden space-y-3">
-          <div id="alert-setrika-box" class="bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 rounded-2xl p-3.5 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+          <div class="bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-3.5 text-xs text-amber-900 dark:text-amber-200 space-y-1">
             <p class="font-extrabold">⚠️ Setrika Sedang Digunakan</p>
             <p id="text-setrika-holder">Saat ini berada di kamar penghuni lain.</p>
             <p id="text-setrika-durasi-modal" class="font-bold pt-0.5"></p>
           </div>
-          <a id="modal-wa-peminjam" href="#" target="_blank" class="block text-center w-full py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 text-xs font-bold">
+          <a id="modal-wa-peminjam" href="#" target="_blank" class="block text-center w-full py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
             💬 Hubungi Peminjam via WhatsApp
           </a>
           <button onclick="submitSetrikaKembali()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-extrabold">
@@ -508,11 +541,10 @@
     // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwdxfM9NidBMxyXREHAFqWx3Q5Hl7hPU74lhc2mOMpvZHHlOWPnd8d5gD_OUZQJTLwwhQ/exec";
     
-    // Silakan isi nomor WhatsApp-mu di bawah ini (awali dengan 62)
     const SR_INFO = {
       nama: "Muhamad Farhan Samsuri",
       info: "Biologi 60 • Senior Resident Lorong 9",
-      wa: "6281234567890" // <-- GANTI DENGAN NOMOR WA-MU
+      wa: "6282115376856"
     };
 
     const BATAS_SETRIKA_MENIT = 150; // 2.5 Jam -> Auto-Reminder Merah
@@ -525,12 +557,10 @@
     const formatRp = (num) => "Rp " + Number(num || 0).toLocaleString("id-ID");
 
     window.addEventListener("DOMContentLoaded", () => {
-      // Init Dark Mode
       if (localStorage.getItem("theme") === "dark") {
         document.documentElement.classList.add("dark");
       }
 
-      // Init Highlight SR
       document.getElementById("sr-nama").textContent = SR_INFO.nama;
       document.getElementById("sr-info").textContent = SR_INFO.info;
       const waSrUrl = `https://wa.me/${SR_INFO.wa}?text=${encodeURIComponent("Halo Kang Farhan (SR Lorong 9), izin menyampaikan...")}`;
@@ -546,7 +576,6 @@
       }
       fetchData(false);
 
-      // Update hitungan durasi setrika setiap 1 menit
       setInterval(renderLogistik, 60000);
     });
 
@@ -561,9 +590,9 @@
       document.getElementById("bendahara-banner").classList.toggle("hidden", !isAuth);
       const btn = document.getElementById("btn-bendahara");
       if (isAuth) {
-        btn.classList.add("bg-amber-100", "text-amber-700");
+        btn.classList.add("bg-amber-100", "text-amber-700", "dark:bg-amber-950", "dark:text-amber-300");
       } else {
-        btn.classList.remove("bg-amber-100", "text-amber-700");
+        btn.classList.remove("bg-amber-100", "text-amber-700", "dark:bg-amber-950", "dark:text-amber-300");
       }
       renderKas();
     }
@@ -672,7 +701,6 @@
       populateDropdowns();
     }
 
-    // Hitung Durasi Peminjaman Setrika
     function hitungDurasiSetrika(waktuStr) {
       if (!waktuStr || waktuStr === "Baru saja") return { menit: 0, teks: "Baru saja dipinjam" };
       const parsed = new Date(String(waktuStr).replace(" ", "T"));
@@ -710,16 +738,24 @@
       const badgeGalon = document.getElementById("badge-galon");
       badgeGalon.textContent = stok > 0 ? "Tersedia" : "Habis";
       badgeGalon.className = stok > 0
-        ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400"
-        : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-400";
+        ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
+        : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300";
 
-      // Setrika + Durasi + Auto-Reminder Merah (> 2.5 Jam)
+      // Setrika + Riwayat Terakhir Saat Tersedia
       const isDipakai = setrika.Status === "Dipakai";
       const durasi = isDipakai ? hitungDurasiSetrika(setrika.Waktu_Update) : { menit: 0, teks: "" };
       const isOverdue = isDipakai && durasi.menit >= BATAS_SETRIKA_MENIT;
 
+      // Cari pemakai terakhir dari riwayat atau dari Peminjam_Terakhir
+      const lastHistory = STATE.riwayat_setrika && STATE.riwayat_setrika.length > 0 ? STATE.riwayat_setrika[0] : null;
+      const lastUserText = lastHistory
+        ? `Terakhir dipakai: ${lastHistory.Nama} (${lastHistory.Kamar})`
+        : (setrika.Peminjam_Terakhir && setrika.Peminjam_Terakhir !== "Tersedia di Rak Lorong"
+            ? `Terakhir: ${setrika.Peminjam_Terakhir}`
+            : "Siap digunakan di Rak Lorong");
+
       document.getElementById("val-setrika-lokasi").textContent = isDipakai ? `Kamar ${setrika.Stok_Lokasi}` : "Rak Lorong";
-      document.getElementById("val-setrika-meta").textContent = setrika.Peminjam_Terakhir || "-";
+      document.getElementById("val-setrika-meta").textContent = isDipakai ? (setrika.Peminjam_Terakhir || "-") : lastUserText;
       document.getElementById("val-setrika-durasi").textContent = isDipakai
         ? (isOverdue ? `⚠️ ${durasi.teks} (Lupa?)` : `⏱️ ${durasi.teks}`)
         : "";
@@ -727,21 +763,20 @@
       const cardHomeSetrika = document.getElementById("card-home-setrika");
       const badgeSetrika = document.getElementById("badge-setrika");
       if (isOverdue) {
-        cardHomeSetrika.className = "bg-rose-50/70 dark:bg-rose-950/30 rounded-2xl p-4 border-2 border-rose-500 shadow-xs flex flex-col justify-between transition-colors";
+        cardHomeSetrika.className = "bg-rose-50/70 dark:bg-rose-950/40 rounded-2xl p-3.5 border-2 border-rose-500 shadow-xs flex flex-col justify-between transition-colors";
         badgeSetrika.textContent = "Overdue!";
         badgeSetrika.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white animate-pulse";
       } else if (isDipakai) {
-        cardHomeSetrika.className = "bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between transition-colors";
+        cardHomeSetrika.className = "bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border shadow-xs flex flex-col justify-between transition-colors";
         badgeSetrika.textContent = "Dipakai";
-        badgeSetrika.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400";
+        badgeSetrika.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300";
       } else {
-        cardHomeSetrika.className = "bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between transition-colors";
+        cardHomeSetrika.className = "bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border shadow-xs flex flex-col justify-between transition-colors";
         badgeSetrika.textContent = "Tersedia";
-        badgeSetrika.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400";
+        badgeSetrika.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300";
       }
 
-      const btnHomeSetrika = document.getElementById("btn-home-setrika");
-      btnHomeSetrika.textContent = isDipakai ? "Kembalikan Setrika" : "Pinjam Setrika";
+      document.getElementById("btn-home-setrika").textContent = isDipakai ? "Kembalikan Setrika" : "Pinjam Setrika";
 
       // Tab Setrika Detail
       const detailBadge = document.getElementById("setrika-detail-badge");
@@ -750,16 +785,16 @@
         detailBadge.className = "inline-block text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-600 text-white mb-1 animate-pulse";
       } else if (isDipakai) {
         detailBadge.textContent = "Sedang Digunakan (Terkunci)";
-        detailBadge.className = "inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 mb-1";
+        detailBadge.className = "inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 mb-1";
       } else {
         detailBadge.textContent = "Tersedia di Rak";
-        detailBadge.className = "inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 mb-1";
+        detailBadge.className = "inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 mb-1";
       }
 
       document.getElementById("setrika-detail-lokasi").textContent = isDipakai ? `Kamar ${setrika.Stok_Lokasi}` : "Rak Lorong";
-      document.getElementById("setrika-detail-durasi").textContent = isDipakai ? `Durasi peminjaman: ${durasi.teks}` : "";
-      document.getElementById("setrika-detail-peminjam").textContent = setrika.Peminjam_Terakhir || "-";
-      document.getElementById("setrika-detail-waktu").textContent = `Terakhir diperbarui: ${String(setrika.Waktu_Update || "-").slice(0, 16)}`;
+      document.getElementById("setrika-detail-durasi").textContent = isDipakai ? `Durasi berjalan: ${durasi.teks}` : "";
+      document.getElementById("setrika-detail-peminjam").textContent = isDipakai ? (setrika.Peminjam_Terakhir || "-") : lastUserText;
+      document.getElementById("setrika-detail-waktu").textContent = `Update terakhir: ${String(setrika.Waktu_Update || "-").slice(0, 16)}`;
       document.getElementById("btn-tab-setrika").textContent = isDipakai ? "Kembalikan Setrika ke Rak" : "Pinjam Setrika Sekarang";
 
       const waLink = getWaPeminjamSetrika(setrika);
@@ -774,17 +809,18 @@
       // Render Riwayat Peminjaman Setrika
       const listRiwayat = document.getElementById("list-riwayat-setrika");
       if (!STATE.riwayat_setrika.length) {
-        listRiwayat.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 text-center text-xs text-slate-400 border border-slate-100 dark:border-slate-800">Belum ada riwayat peminjaman setrika.</div>`;
+        listRiwayat.innerHTML = `<div class="bg-white dark:bg-night-card rounded-2xl p-4 text-center text-xs text-slate-400 border border-slate-100 dark:border-night-border">Belum ada riwayat pemakaian setrika.</div>`;
       } else {
         listRiwayat.innerHTML = STATE.riwayat_setrika.map(r => {
           const selesai = r.Status === "Dikembalikan";
           return `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 border border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-xs font-bold truncate">${r.Nama} <span class="text-indigo-600 dark:text-indigo-400">(Kamar ${r.Kamar})</span></p>
-                <p class="text-[10px] text-slate-400">Pinjam: ${String(r.Waktu_Pinjam || "").slice(0, 16)}</p>
+                <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${r.Nama} <span class="text-indigo-600 dark:text-indigo-400">(Kamar ${r.Kamar})</span></p>
+                <p class="text-[10px] text-slate-400 mt-0.5">Pinjam: ${String(r.Waktu_Pinjam || "").slice(0, 16)}</p>
+                ${r.Waktu_Kembali ? `<p class="text-[10px] text-emerald-600 dark:text-emerald-400">Kembali: ${String(r.Waktu_Kembali).slice(0, 16)}</p>` : ""}
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${selesai ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400" : "bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400"}">
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ${selesai ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300" : "bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300"}">
                 ${r.Status}
               </span>
             </div>
@@ -796,20 +832,20 @@
     function renderTimeline() {
       const container = document.getElementById("list-timeline");
       if (!STATE.timeline.length) {
-        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 text-center text-xs text-slate-400 border border-slate-100 dark:border-slate-800">Belum ada agenda lorong terjadwal.</div>`;
+        container.innerHTML = `<div class="bg-white dark:bg-night-card rounded-2xl p-4 text-center text-xs text-slate-400 border border-slate-100 dark:border-night-border">Belum ada agenda lorong terjadwal.</div>`;
         return;
       }
       container.innerHTML = STATE.timeline.map(item => {
         const tgl = String(item.Tanggal || "").slice(0, 10);
         return `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800 shadow-2xs flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 flex flex-col items-center justify-center shrink-0">
+          <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border shadow-2xs flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-night-elevated text-indigo-700 dark:text-indigo-300 flex flex-col items-center justify-center shrink-0">
               <span class="text-[10px] font-bold uppercase">${tgl.slice(5, 7)}/${tgl.slice(8, 10)}</span>
               <span class="text-xs font-extrabold">${(item.Jam || "").slice(0, 5)}</span>
             </div>
             <div class="min-w-0 flex-1">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.Kategori || "Lorong"}</span>
-              <h4 class="text-xs font-extrabold mt-1 truncate">${item.Nama_Kegiatan}</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-night-elevated text-slate-600 dark:text-slate-300">${item.Kategori || "Lorong"}</span>
+              <h4 class="text-xs font-extrabold mt-1 truncate text-slate-900 dark:text-white">${item.Nama_Kegiatan}</h4>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">📍 ${item.Lokasi}</p>
             </div>
           </div>
@@ -817,17 +853,18 @@
       }).join("");
     }
 
+    // ==================== RENDER KAS (FIX NON-BENDAHARA) ====================
     function renderKas() {
-      if (!STATE.anggota.length && !STATE.transaksi.length) return;
-      const totalSaldo = STATE.transaksi.reduce((acc, row) => acc + (Number(row.Nominal) || 0), 0);
+      const totalSaldo = (STATE.transaksi || []).reduce((acc, row) => acc + (Number(row.Nominal) || 0), 0);
       document.getElementById("home-saldo-kas").textContent = formatRp(totalSaldo);
       document.getElementById("kas-saldo-total").textContent = formatRp(totalSaldo);
 
-      const belumList = STATE.anggota.filter(a => Number(a.Tunggakan) > 0);
-      const lunasList = STATE.anggota.filter(a => Number(a.Tunggakan) <= 0);
+      const anggotaList = STATE.anggota || [];
+      const belumList = anggotaList.filter(a => Number(a.Tunggakan) > 0);
+      const lunasList = anggotaList.filter(a => Number(a.Tunggakan) <= 0);
       const isBendahara = Boolean(BENDAHARA_PIN);
 
-      document.getElementById("home-status-lunas").textContent = `${lunasList.length}/${STATE.anggota.length} anggota lunas bulan ini`;
+      document.getElementById("home-status-lunas").textContent = `${lunasList.length}/${anggotaList.length} anggota lunas bulan ini`;
       document.getElementById("count-belum").textContent = belumList.length;
       document.getElementById("count-lunas").textContent = lunasList.length;
 
@@ -835,48 +872,48 @@
 
       if (currentKasSubtab === "belum") {
         if (!belumList.length) {
-          container.innerHTML = `<div class="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded-2xl p-5 text-center text-xs font-bold">Mantap! Semua penghuni lorong sudah lunas 🎉</div>`;
+          container.innerHTML = `<div class="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-transparent dark:border-emerald-900/50 rounded-2xl p-5 text-center text-xs font-bold">Mantap! Semua penghuni lorong sudah lunas 🎉</div>`;
           return;
         }
         container.innerHTML = belumList.map(a => `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-md">Kamar ${a.Kamar}</span>
-              <h4 class="text-xs font-bold mt-1 truncate">${a.Nama}</h4>
+              <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-night-elevated px-2 py-0.5 rounded-md">Kamar ${a.Kamar}</span>
+              <h4 class="text-xs font-bold mt-1 truncate text-slate-900 dark:text-white">${a.Nama}</h4>
               <p class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">Tunggakan: ${formatRp(a.Tunggakan)}</p>
             </div>
-            <button onclick="openModalBayarKas('${a.ID}')" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[11px] font-bold shrink-0">
+            <button onclick="openModalBayarKas('${a.ID}')" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 text-[11px] font-bold shrink-0">
               Bayar
             </button>
           </div>
         `).join("");
       } else if (currentKasSubtab === "lunas") {
         container.innerHTML = lunasList.map(a => `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <span class="text-[10px] font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">Kamar ${a.Kamar}</span>
-              <h4 class="text-xs font-bold mt-1 truncate">${a.Nama}</h4>
+              <span class="text-[10px] font-bold text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-night-elevated px-2 py-0.5 rounded-md">Kamar ${a.Kamar}</span>
+              <h4 class="text-xs font-bold mt-1 truncate text-slate-900 dark:text-white">${a.Nama}</h4>
               ${isBendahara && a.Bukti_Terakhir ? `<a href="${a.Bukti_Terakhir}" target="_blank" class="text-[10px] text-indigo-600 dark:text-indigo-400 underline">Lihat Bukti (Bendahara)</a>` : `<p class="text-[10px] text-slate-400">Tidak ada tunggakan</p>`}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${isBendahara ? `<button onclick="batalkanLunas('${a.ID}', '${a.Kamar}', '${a.Nama}')" class="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-600 text-[10px] font-bold">Batal</button>` : ""}
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-[10px] font-extrabold">✓ Lunas</span>
+              ${isBendahara ? `<button onclick="batalkanLunas('${a.ID}', '${a.Kamar}', '${a.Nama}')" class="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-300 text-[10px] font-bold">Batal</button>` : ""}
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">✓ Lunas</span>
             </div>
           </div>
         `).join("");
       } else {
         if (!STATE.transaksi.length) {
-          container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 text-center text-xs text-slate-400">Belum ada riwayat transaksi.</div>`;
+          container.innerHTML = `<div class="bg-white dark:bg-night-card rounded-2xl p-4 text-center text-xs text-slate-400 border border-slate-100 dark:border-night-border">Belum ada riwayat transaksi.</div>`;
           return;
         }
         container.innerHTML = STATE.transaksi.map(t => {
           const nom = Number(t.Nominal) || 0;
           const isMasuk = nom >= 0;
           return `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <p class="text-[10px] text-slate-400">${String(t.Timestamp || "").slice(0, 16)}</p>
-                <h4 class="text-xs font-bold truncate">${t.Keterangan}</h4>
+                <h4 class="text-xs font-bold truncate text-slate-900 dark:text-white">${t.Keterangan}</h4>
                 ${isBendahara && t.Bukti_URL ? `<a href="${t.Bukti_URL}" target="_blank" class="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 underline">📎 Bukti (Bendahara)</a>` : ""}
               </div>
               <span class="text-xs font-extrabold shrink-0 ${isMasuk ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}">
@@ -907,13 +944,13 @@
       const keys = Object.keys(grouped).sort();
 
       if (!keys.length) {
-        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-5 text-center text-xs text-slate-400">Penghuni tidak ditemukan.</div>`;
+        container.innerHTML = `<div class="bg-white dark:bg-night-card rounded-2xl p-5 text-center text-xs text-slate-400 border border-slate-100 dark:border-night-border">Penghuni tidak ditemukan.</div>`;
         return;
       }
 
       container.innerHTML = keys.map(kmr => `
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800 space-y-2.5">
-          <div class="flex items-center justify-between border-b border-slate-50 dark:border-slate-800 pb-2">
+        <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-night-border pb-2">
             <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-400">🚪 Kamar ${kmr}</span>
             <span class="text-[10px] font-semibold text-slate-400">${grouped[kmr].length} Penghuni</span>
           </div>
@@ -924,12 +961,12 @@
               return `
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <p class="text-xs font-bold truncate">${person.Nama}</p>
+                    <p class="text-xs font-bold truncate text-slate-900 dark:text-white">${person.Nama}</p>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${person.Prodi_Angkatan}</p>
                   </div>
                   ${wa ? `
                     <a href="https://wa.me/${wa}" target="_blank"
-                      class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold shrink-0">
+                      class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold shrink-0">
                       Chat WA
                     </a>
                   ` : ""}
@@ -971,7 +1008,7 @@
       ["belum", "lunas", "riwayat"].forEach(s => {
         const el = document.getElementById(`subtab-${s}`);
         el.className = s === sub
-          ? "py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs transition"
+          ? "py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-night-elevated text-slate-900 dark:text-white shadow-2xs transition"
           : "py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 transition";
       });
       renderKas();
@@ -1016,7 +1053,7 @@
         formPinjam.classList.add("hidden");
         boxDipakai.classList.remove("hidden");
         document.getElementById("text-setrika-holder").textContent = `Dipakai oleh ${setrika.Peminjam_Terakhir} (Kamar ${setrika.Stok_Lokasi}).`;
-        document.getElementById("text-setrika-durasi-modal").textContent = `Sudah dipakai selama: ${durasi.teks}`;
+        document.getElementById("text-setrika-durasi-modal").textContent = `Durasi berjalan: ${durasi.teks}`;
         const waLink = getWaPeminjamSetrika(setrika);
         const modalWa = document.getElementById("modal-wa-peminjam");
         if (waLink) {
@@ -1029,6 +1066,11 @@
         title.textContent = "Pinjam Setrika";
         formPinjam.classList.remove("hidden");
         boxDipakai.classList.add("hidden");
+        // Isi default jam sekarang s.d. +1 jam
+        const now = new Date();
+        const later = new Date(now.getTime() + 60 * 60000);
+        document.getElementById("input-setrika-mulai").value = now.toTimeString().slice(0, 5);
+        document.getElementById("input-setrika-selesai").value = later.toTimeString().slice(0, 5);
       }
       openModal("modal-setrika");
     }
@@ -1181,33 +1223,49 @@
       }
       const id = document.getElementById("select-setrika-anggota").value;
       const person = STATE.anggota.find(a => String(a.ID) === String(id));
+      const jamMulai = document.getElementById("input-setrika-mulai").value;
+      const jamSelesai = document.getElementById("input-setrika-selesai").value;
       if (!person) return;
 
+      const labelPeminjam = `${person.Nama} (${jamMulai}–${jamSelesai})`;
       const nowIso = new Date().toISOString().slice(0, 19).replace("T", " ");
+
       if (setrika) {
         setrika.Stok_Lokasi = person.Kamar;
         setrika.Status = "Dipakai";
-        setrika.Peminjam_Terakhir = `${person.Nama} (${person.Kamar})`;
+        setrika.Peminjam_Terakhir = labelPeminjam;
         setrika.Waktu_Update = nowIso;
       }
-      STATE.riwayat_setrika.unshift({ Waktu_Pinjam: "Baru saja", Kamar: person.Kamar, Nama: person.Nama, Status: "Dipinjam" });
+      STATE.riwayat_setrika.unshift({
+        Waktu_Pinjam: `${nowIso.slice(0, 10)} ${jamMulai}–${jamSelesai}`,
+        Kamar: person.Kamar,
+        Nama: person.Nama,
+        Status: "Dipinjam"
+      });
       renderLogistik();
 
       closeModal("modal-setrika");
-      showToast(`Setrika dipinjam Kamar ${person.Kamar}`);
-      postToApi({ action: "update_setrika", mode: "pinjam", kamar: person.Kamar, nama: person.Nama });
+      showToast(`Setrika dipinjam Kamar ${person.Kamar} (${jamMulai}–${jamSelesai})`);
+      postToApi({
+        action: "update_setrika",
+        mode: "pinjam",
+        kamar: person.Kamar,
+        nama: labelPeminjam
+      });
     }
 
     function submitSetrikaKembali() {
       const setrika = STATE.logistik.find(x => x.Item === "Setrika");
+      const lastUser = setrika && setrika.Peminjam_Terakhir ? setrika.Peminjam_Terakhir : "Penghuni Lorong";
       if (setrika) {
         setrika.Stok_Lokasi = "Rak Lorong";
         setrika.Status = "Tersedia";
-        setrika.Peminjam_Terakhir = "Tersedia di Rak Lorong";
+        setrika.Peminjam_Terakhir = `Terakhir: ${lastUser}`;
         setrika.Waktu_Update = "Baru saja";
       }
       if (STATE.riwayat_setrika.length && STATE.riwayat_setrika[0].Status === "Dipinjam") {
         STATE.riwayat_setrika[0].Status = "Dikembalikan";
+        STATE.riwayat_setrika[0].Waktu_Kembali = new Date().toTimeString().slice(0, 5);
       }
       renderLogistik();
 
