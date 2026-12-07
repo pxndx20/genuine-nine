@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Portal Anak Lorong • Gedung C1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-bottom { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-700">
+
+  <!-- Container Utama Mobile-First -->
+  <div class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-sm relative flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-5 py-3.5 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" id="sync-dot"></span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Asrama PKU • Gedung C1</span>
+        </div>
+        <h1 class="text-lg font-extrabold text-slate-900 tracking-tight leading-tight">Portal Anak Lorong</h1>
+      </div>
+      <button onclick="fetchData(true)" id="btn-refresh" title="Sinkronkan Data"
+        class="p-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 transition active:scale-95">
+        <svg id="icon-refresh" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Status Bar / Loading Banner -->
+    <div id="loading-bar" class="hidden bg-indigo-600 text-white text-xs font-medium px-5 py-1.5 flex items-center justify-between">
+      <span>Menyinkronkan data lorong...</span>
+      <span class="animate-spin inline-block w-3 h-3 border-2 border-white border-t-transparent rounded-full"></span>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 pt-4 safe-bottom space-y-5">
+
+      <!-- ==================== TAB 1: BERANDA ==================== -->
+      <section id="tab-beranda" class="space-y-5 animate-fade">
+        
+        <!-- Kartu Ringkas Logistik (2 Kolom) -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Widget Galon -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </span>
+                <span id="badge-galon" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Tersedia</span>
+              </div>
+              <p class="text-xs font-medium text-slate-500">Stok Galon</p>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-0.5"><span id="val-galon-stok">-</span> <span class="text-xs font-semibold text-slate-400">Galon</span></h2>
+              <p id="val-galon-meta" class="text-[10px] text-slate-400 mt-1 truncate">Memuat...</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-50 flex gap-1.5">
+              <button onclick="openModal('modal-galon-habis')" class="flex-1 py-1.5 px-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition active:scale-95">
+                Habis (-1)
+              </button>
+              <button onclick="openModal('modal-galon-restock')" class="py-1.5 px-2.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-600 text-[11px] font-bold transition active:scale-95">
+                +Isi
+              </button>
+            </div>
+          </div>
+
+          <!-- Widget Setrika -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                </span>
+                <span id="badge-setrika" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">Dipakai</span>
+              </div>
+              <p class="text-xs font-medium text-slate-500">Posisi Setrika</p>
+              <h2 id="val-setrika-lokasi" class="text-lg font-extrabold text-slate-900 mt-0.5 truncate">-</h2>
+              <p id="val-setrika-meta" class="text-[10px] text-slate-400 mt-1 truncate">Memuat...</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-50">
+              <button onclick="openModal('modal-setrika')" class="w-full py-1.5 px-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-[11px] font-bold transition active:scale-95">
+                Pinjam / Kembalikan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Kas Cepat -->
+        <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-4 text-white shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs text-indigo-100 font-medium">Total Saldo Kas Lorong</p>
+            <h3 id="home-saldo-kas" class="text-2xl font-extrabold tracking-tight mt-0.5">Rp 0</h3>
+            <p id="home-status-lunas" class="text-[11px] text-indigo-200 mt-1">0/0 anggota lunas bulan ini</p>
+          </div>
+          <button onclick="openModalBayarKas()" class="bg-white text-indigo-700 hover:bg-indigo-50 px-3.5 py-2.5 rounded-xl text-xs font-extrabold shadow-xs transition active:scale-95 shrink-0">
+            + Bayar Kas
+          </button>
+        </div>
+
+        <!-- Timeline Kegiatan Lorong -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-extrabold text-slate-800">Timeline Kegiatan</h3>
+            <span class="text-[11px] font-semibold text-slate-400">Agenda Terdekat</span>
+          </div>
+          <div id="list-timeline" class="space-y-2.5">
+            <!-- Diisi otomatis via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: KAS & GALON ==================== -->
+      <section id="tab-kas" class="hidden space-y-4 animate-fade">
+        
+        <!-- Header Saldo & Aksi -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-medium text-slate-500">Saldo Kas Terkini</p>
+              <h2 id="kas-saldo-total" class="text-2xl font-extrabold text-slate-900 mt-0.5">Rp 0</h2>
+            </div>
+            <button onclick="openModalBayarKas()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs transition active:scale-95">
+              Upload Bukti Kas
+            </button>
+          </div>
+
+          <!-- Sub-Tab Filter -->
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl mt-4">
+            <button onclick="setKasSubtab('belum')" id="subtab-belum" class="py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition">
+              Belum (<span id="count-belum">0</span>)
+            </button>
+            <button onclick="setKasSubtab('lunas')" id="subtab-lunas" class="py-1.5 rounded-lg text-xs font-semibold text-slate-500 transition">
+              Lunas (<span id="count-lunas">0</span>)
+            </button>
+            <button onclick="setKasSubtab('riwayat')" id="subtab-riwayat" class="py-1.5 rounded-lg text-xs font-semibold text-slate-500 transition">
+              Mutasi
+            </button>
+          </div>
+        </div>
+
+        <!-- Konten Sub-Tab Kas -->
+        <div id="kas-list-container" class="space-y-2">
+          <!-- Diisi otomatis via JS -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: SETRIKA ==================== -->
+      <section id="tab-setrika" class="hidden space-y-4 animate-fade">
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-xs text-center space-y-3">
+          <div id="setrika-icon-box" class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 mx-auto flex items-center justify-center">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div>
+            <span id="setrika-detail-badge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 mb-1">Status</span>
+            <h2 id="setrika-detail-lokasi" class="text-2xl font-extrabold text-slate-900">-</h2>
+            <p id="setrika-detail-peminjam" class="text-xs text-slate-500 mt-1">-</p>
+            <p id="setrika-detail-waktu" class="text-[11px] text-slate-400 mt-0.5">-</p>
+          </div>
+          <div class="pt-2">
+            <button onclick="openModal('modal-setrika')" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition active:scale-95">
+              Update Peminjaman / Pengembalian Setrika
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 text-xs text-indigo-800 space-y-1">
+          <p class="font-bold">Aturan Singkat Setrika Lorong:</p>
+          <p class="text-indigo-700/90 leading-relaxed">Setelah selesai menyetrika, mohon cabut kabel, tunggu dingin sebentar, lalu klik <b>Kembalikan</b> di portal agar teman kamar lain tahu setrika sudah tersedia.</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ANGGOTA ==================== -->
+      <section id="tab-anggota" class="hidden space-y-3 animate-fade">
+        <!-- Pencarian Cepat -->
+        <div class="relative">
+          <input type="text" id="search-anggota" oninput="renderAnggota()" placeholder="Cari nama, kamar, atau prodi..."
+            class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium focus:outline-none focus:border-indigo-500">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <div id="list-anggota-kamar" class="space-y-2.5">
+          <!-- Diisi otomatis per kamar -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tab) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-100">
+      <div class="max-w-md mx-auto grid grid-cols-4 py-2 px-2">
+        <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn flex flex-col items-center gap-1 py-1 text-indigo-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="text-[10px] font-bold">Beranda</span>
+        </button>
+
+        <button onclick="switchTab('kas')" id="nav-kas" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="text-[10px] font-semibold">Kas & Galon</span>
+        </button>
+
+        <button onclick="switchTab('setrika')" id="nav-setrika" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span class="text-[10px] font-semibold">Setrika</span>
+        </button>
+
+        <button onclick="switchTab('anggota')" id="nav-anggota" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="text-[10px] font-semibold">Anggota</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal 1: Bayar Kas + Upload Bukti -->
+    <div id="modal-bayar-kas" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-slate-900">Konfirmasi Bayar Kas</h3>
+          <button onclick="closeModal('modal-bayar-kas')" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+        </div>
+
+        <form onsubmit="submitBayarKas(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Nama / Kamar</label>
+            <select id="select-bayar-anggota" onchange="autoFillNominalKas()" required
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-indigo-500">
+              <option value="">-- Pilih Penghuni --</option>
+            </select>
+            <p id="info-tunggakan-pilih" class="text-[11px] text-indigo-600 font-semibold mt-1"></p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nominal Bayar (Rp)</label>
+            <input type="number" id="input-bayar-nominal" value="5000" min="1000" step="500" required
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Upload Bukti Transfer / QRIS</label>
+            <input type="file" id="input-bayar-file" accept="image/*" required
+              class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+            <p class="text-[10px] text-slate-400 mt-1">Foto otomatis dikompres agar cepat terunggah ke Google Drive bendahara.</p>
+          </div>
+
+          <button type="submit" id="btn-submit-kas"
+            class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition">
+            Kirim Bukti & Tandai Lunas
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: Galon Habis (-1) -->
+    <div id="modal-galon-habis" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-slate-900">Lapor Galon Habis / Diganti</h3>
+          <button onclick="closeModal('modal-galon-habis')" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+        </div>
+        <form onsubmit="submitGalonHabis(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Siapa yang lapor?</label>
+            <select id="select-pelapor-galon" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold">
+              <option value="">-- Pilih Nama --</option>
+            </select>
+          </div>
+          <p class="text-xs text-slate-500">Stok galon penuh akan berkurang <b>1 galon</b> secara otomatis.</p>
+          <button type="submit" id="btn-submit-galon-habis" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
+            Konfirmasi Galon Berkurang (-1)
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 3: Restock Galon (+Isi) -->
+    <div id="modal-galon-restock" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-slate-900">Tambah Stok Galon Baru</h3>
+          <button onclick="closeModal('modal-galon-restock')" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+        </div>
+        <form onsubmit="submitGalonRestock(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Penanggung Jawab</label>
+            <select id="select-restock-pelapor" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold">
+              <option value="">-- Pilih Nama --</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Galon</label>
+              <input type="number" id="input-restock-jumlah" value="2" min="1" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Total Biaya Kas (Rp)</label>
+              <input type="number" id="input-restock-biaya" value="12000" min="0" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400">Isi biaya <b>0</b> jika tidak mengambil uang kas lorong.</p>
+          <button type="submit" id="btn-submit-restock" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">
+            Simpan Stok & Potong Kas
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 4: Pinjam / Kembalikan Setrika -->
+    <div id="modal-setrika" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-slate-900">Update Status Setrika</h3>
+          <button onclick="closeModal('modal-setrika')" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+        </div>
+        <form onsubmit="submitSetrika(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="mode_setrika" value="pinjam" checked class="peer hidden">
+              <div class="text-center py-2.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 text-xs font-bold">
+                Pinjam ke Kamar
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="mode_setrika" value="kembali" class="peer hidden">
+              <div class="text-center py-2.5 rounded-xl border border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 text-xs font-bold">
+                Sudah Selesai / Kembali
+              </div>
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penghuni</label>
+            <select id="select-setrika-anggota" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold">
+              <option value="">-- Pilih Nama & Kamar --</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btn-submit-setrika" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
+            Simpan Status Setrika
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg">
+      Berhasil disimpan!
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // URL APPS SCRIPT WEB APP MILIKMU
+    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbwdxfM9NidBMxyXREHAFqWx3Q5Hl7hPU74lhc2mOMpvZHHlOWPnd8d5gD_OUZQJTLwwhQ/exec";
+
+    let STATE = {
+      anggota: [],
+      logistik: [],
+      transaksi: [],
+      timeline: []
+    };
+    let currentKasSubtab = "belum";
+
+    // Format Rupiah
+    const formatRp = (num) => "Rp " + Number(num || 0).toLocaleString("id-ID");
+
+    // Inisialisasi Awal
+    window.addEventListener("DOMContentLoaded", () => {
+      const cached = localStorage.getItem("portal_lorong_cache");
+      if (cached) {
+        STATE = JSON.parse(cached);
+        renderAll();
+      }
+      fetchData(false);
+    });
+
+    // Ambil Data dari Google Sheets
+    async function fetchData(showNotif = false) {
+      const loadingBar = document.getElementById("loading-bar");
+      const refreshIcon = document.getElementById("icon-refresh");
+      loadingBar.classList.remove("hidden");
+      refreshIcon.classList.add("animate-spin");
+
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json.status === "success") {
+          STATE = {
+            anggota: json.anggota || [],
+            logistik: json.logistik || [],
+            transaksi: json.transaksi || [],
+            timeline: json.timeline || []
+          };
+          localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
+          renderAll();
+          if (showNotif) showToast("Data berhasil disinkronkan!");
+        }
+      } catch (err) {
+        console.error(err);
+        if (showNotif) showToast("Gagal menyinkronkan data.");
+      } finally {
+        loadingBar.classList.add("hidden");
+        refreshIcon.classList.remove("animate-spin");
+      }
+    }
+
+    // Render Seluruh Komponen
+    function renderAll() {
+      renderLogistik();
+      renderTimeline();
+      renderKas();
+      renderAnggota();
+      populateDropdowns();
+    }
+
+    // 1. Render Galon & Setrika
+    function renderLogistik() {
+      const galon = STATE.logistik.find(x => x.Item === "Galon") || { Stok_Lokasi: 0, Status: "Habis", Peminjam_Terakhir: "-" };
+      const setrika = STATE.logistik.find(x => x.Item === "Setrika") || { Stok_Lokasi: "Rak Lorong", Status: "Tersedia", Peminjam_Terakhir: "-" };
+
+      // Galon
+      const stok = Number(galon.Stok_Lokasi) || 0;
+      document.getElementById("val-galon-stok").textContent = stok;
+      document.getElementById("val-galon-meta").textContent = `Update: ${galon.Peminjam_Terakhir || "-"}`;
+      const badgeGalon = document.getElementById("badge-galon");
+      if (stok > 0) {
+        badgeGalon.textContent = "Tersedia";
+        badgeGalon.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700";
+      } else {
+        badgeGalon.textContent = "Habis";
+        badgeGalon.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700";
+      }
+
+      // Setrika (Beranda & Tab Setrika)
+      const isDipakai = setrika.Status === "Dipakai";
+      document.getElementById("val-setrika-lokasi").textContent = isDipakai ? `Kamar ${setrika.Stok_Lokasi}` : "Rak Lorong";
+      document.getElementById("val-setrika-meta").textContent = setrika.Peminjam_Terakhir || "-";
+      const badgeSetrika = document.getElementById("badge-setrika");
+      badgeSetrika.textContent = isDipakai ? "Dipakai" : "Tersedia";
+      badgeSetrika.className = isDipakai
+        ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700"
+        : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700";
+
+      document.getElementById("setrika-detail-badge").textContent = isDipakai ? "Sedang Digunakan" : "Tersedia di Rak";
+      document.getElementById("setrika-detail-badge").className = isDipakai
+        ? "inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 mb-1"
+        : "inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 mb-1";
+      document.getElementById("setrika-detail-lokasi").textContent = isDipakai ? `Kamar ${setrika.Stok_Lokasi}` : "Rak Lorong";
+      document.getElementById("setrika-detail-peminjam").textContent = setrika.Peminjam_Terakhir || "-";
+      document.getElementById("setrika-detail-waktu").textContent = `Terakhir diperbarui: ${setrika.Waktu_Update || "-"}`;
+    }
+
+    // 2. Render Timeline Kegiatan
+    function renderTimeline() {
+      const container = document.getElementById("list-timeline");
+      if (!STATE.timeline.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-4 text-center text-xs text-slate-400 border border-slate-100">Belum ada agenda lorong terjadwal.</div>`;
+        return;
+      }
+
+      container.innerHTML = STATE.timeline.map(item => {
+        const tgl = String(item.Tanggal || "").slice(0, 10);
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-2xs flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex flex-col items-center justify-center shrink-0">
+              <span class="text-[10px] font-bold uppercase">${tgl.slice(5, 7)}/${tgl.slice(8, 10)}</span>
+              <span class="text-xs font-extrabold">${(item.Jam || "").slice(0, 5)}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${item.Kategori || "Lorong"}</span>
+              </div>
+              <h4 class="text-xs font-extrabold text-slate-900 mt-1 truncate">${item.Nama_Kegiatan}</h4>
+              <p class="text-[11px] text-slate-500 truncate">📍 ${item.Lokasi}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 3. Render Kas & Mutasi
+    function renderKas() {
+      // Hitung Saldo Total dari Riwayat_Transaksi
+      const totalSaldo = STATE.transaksi.reduce((acc, row) => acc + (Number(row.Nominal) || 0), 0);
+      document.getElementById("home-saldo-kas").textContent = formatRp(totalSaldo);
+      document.getElementById("kas-saldo-total").textContent = formatRp(totalSaldo);
+
+      const belumList = STATE.anggota.filter(a => Number(a.Tunggakan) > 0);
+      const lunasList = STATE.anggota.filter(a => Number(a.Tunggakan) <= 0);
+
+      document.getElementById("home-status-lunas").textContent = `${lunasList.length}/${STATE.anggota.length} anggota lunas bulan ini`;
+      document.getElementById("count-belum").textContent = belumList.length;
+      document.getElementById("count-lunas").textContent = lunasList.length;
+
+      const container = document.getElementById("kas-list-container");
+
+      if (currentKasSubtab === "belum") {
+        if (!belumList.length) {
+          container.innerHTML = `<div class="bg-emerald-50 text-emerald-700 rounded-2xl p-5 text-center text-xs font-bold">Mantap! Semua penghuni lorong sudah lunas 🎉</div>`;
+          return;
+        }
+        container.innerHTML = belumList.map(a => `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">Kamar ${a.Kamar}</span>
+              <h4 class="text-xs font-bold text-slate-900 mt-1 truncate">${a.Nama}</h4>
+              <p class="text-[11px] text-rose-600 font-semibold">Tunggakan: ${formatRp(a.Tunggakan)}</p>
+            </div>
+            <button onclick="openModalBayarKas('${a.ID}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold shrink-0">
+              Bayar
+            </button>
+          </div>
+        `).join("");
+      } else if (currentKasSubtab === "lunas") {
+        container.innerHTML = lunasList.map(a => `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">Kamar ${a.Kamar}</span>
+              <h4 class="text-xs font-bold text-slate-900 mt-1 truncate">${a.Nama}</h4>
+              ${a.Bukti_Terakhir ? `<a href="${a.Bukti_Terakhir}" target="_blank" class="text-[10px] text-indigo-600 underline">Lihat Bukti Terakhir</a>` : `<p class="text-[10px] text-slate-400">Tidak ada tunggakan</p>`}
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold shrink-0">✓ Lunas</span>
+          </div>
+        `).join("");
+      } else {
+        // Riwayat Mutasi Kas
+        if (!STATE.transaksi.length) {
+          container.innerHTML = `<div class="bg-white rounded-2xl p-4 text-center text-xs text-slate-400">Belum ada riwayat transaksi.</div>`;
+          return;
+        }
+        container.innerHTML = STATE.transaksi.map(t => {
+          const nom = Number(t.Nominal) || 0;
+          const isMasuk = nom >= 0;
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-[10px] text-slate-400">${t.Timestamp || ""}</p>
+                <h4 class="text-xs font-bold text-slate-800 truncate">${t.Keterangan}</h4>
+                ${t.Bukti_URL ? `<a href="${t.Bukti_URL}" target="_blank" class="text-[10px] font-semibold text-indigo-600 underline">📎 Bukti Transfer</a>` : ""}
+              </div>
+              <span class="text-xs font-extrabold shrink-0 ${isMasuk ? "text-emerald-600" : "text-rose-600"}">
+                ${isMasuk ? "+" : ""}${formatRp(nom)}
+              </span>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // 4. Render Direktori Anggota per Kamar
+    function renderAnggota() {
+      const keyword = (document.getElementById("search-anggota").value || "").toLowerCase();
+      const filtered = STATE.anggota.filter(a =>
+        String(a.Nama).toLowerCase().includes(keyword) ||
+        String(a.Kamar).toLowerCase().includes(keyword) ||
+        String(a.Prodi_Angkatan).toLowerCase().includes(keyword)
+      );
+
+      // Kelompokkan per kamar
+      const grouped = {};
+      filtered.forEach(a => {
+        const kmr = String(a.Kamar || "Lainnya");
+        if (!grouped[kmr]) grouped[kmr] = [];
+        grouped[kmr].push(a);
+      });
+
+      const container = document.getElementById("list-anggota-kamar");
+      const keys = Object.keys(grouped).sort();
+
+      if (!keys.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400">Penghuni tidak ditemukan.</div>`;
+        return;
+      }
+
+      container.innerHTML = keys.map(kmr => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+            <span class="text-xs font-extrabold text-indigo-700">🚪 Kamar ${kmr}</span>
+            <span class="text-[10px] font-semibold text-slate-400">${grouped[kmr].length} Penghuni</span>
+          </div>
+          <div class="space-y-2">
+            ${grouped[kmr].map(person => {
+              let wa = String(person.No_WA || "").replace(/\D/g, "");
+              if (wa.startsWith("8")) wa = "62" + wa;
+              return `
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-900 truncate">${person.Nama}</p>
+                    <p class="text-[11px] text-slate-500 truncate">${person.Prodi_Angkatan}</p>
+                  </div>
+                  ${wa ? `
+                    <a href="https://wa.me/${wa}" target="_blank"
+                      class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold shrink-0">
+                      Chat WA
+                    </a>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Isi Semua Dropdown Modal
+    function populateDropdowns() {
+      const optionsHtml = `<option value="">-- Pilih Nama & Kamar --</option>` +
+        STATE.anggota.map(a => `<option value="${a.ID}">Kamar ${a.Kamar} - ${a.Nama}</option>`).join("");
+
+      document.getElementById("select-bayar-anggota").innerHTML = optionsHtml;
+      document.getElementById("select-pelapor-galon").innerHTML = optionsHtml;
+      document.getElementById("select-restock-pelapor").innerHTML = optionsHtml;
+      document.getElementById("select-setrika-anggota").innerHTML = optionsHtml;
+    }
+
+    // Navigasi Tab
+    function switchTab(tabName) {
+      ["beranda", "kas", "setrika", "anggota"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add("hidden");
+        const btn = document.getElementById(`nav-${t}`);
+        btn.classList.remove("text-indigo-600");
+        btn.classList.add("text-slate-400");
+      });
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.remove("text-slate-400");
+      activeBtn.classList.add("text-indigo-600");
+    }
+
+    function setKasSubtab(sub) {
+      currentKasSubtab = sub;
+      ["belum", "lunas", "riwayat"].forEach(s => {
+        const el = document.getElementById(`subtab-${s}`);
+        if (s === sub) {
+          el.className = "py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition";
+        } else {
+          el.className = "py-1.5 rounded-lg text-xs font-semibold text-slate-500 transition";
+        }
+      });
+      renderKas();
+    }
+
+    // Kontrol Modal
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function openModalBayarKas(preselectId = "") {
+      openModal("modal-bayar-kas");
+      if (preselectId) {
+        document.getElementById("select-bayar-anggota").value = preselectId;
+        autoFillNominalKas();
+      }
+    }
+
+    function autoFillNominalKas() {
+      const id = document.getElementById("select-bayar-anggota").value;
+      const person = STATE.anggota.find(a => String(a.ID) === String(id));
+      const infoEl = document.getElementById("info-tunggakan-pilih");
+      const inputNom = document.getElementById("input-bayar-nominal");
+      if (person) {
+        const tgk = Number(person.Tunggakan) || 0;
+        infoEl.textContent = tgk > 0 ? `Tunggakan saat ini: ${formatRp(tgk)}` : "Status saat ini sudah Lunas (bayar untuk deposit bulan depan)";
+        inputNom.value = tgk > 0 ? tgk : 5000;
+      } else {
+        infoEl.textContent = "";
+      }
+    }
+
+    // Kompresi Gambar Otomatis Sebelum Upload ke Apps Script
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+          const img = new Image();
+          img.src = event.target.result;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxWidth = 900;
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+            resolve(dataUrl.split(",")[1]); // Ambil bagian base64 murni
+          };
+        };
+        reader.onerror = err => reject(err);
+      });
+    }
+
+    // Kirim Request POST ke Apps Script
+    async function postToApi(payload, btnId, defaultText) {
+      const btn = document.getElementById(btnId);
+      btn.disabled = true;
+      btn.textContent = "Menyimpan ke server...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          showToast(json.message || "Berhasil!");
+          await fetchData(false);
+          return true;
+        } else {
+          alert("Error: " + json.message);
+          return false;
+        }
+      } catch (err) {
+        alert("Gagal terhubung ke server Apps Script.");
+        return false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultText;
+      }
+    }
+
+    // Submit Form Bayar Kas
+    async function submitBayarKas(e) {
+      e.preventDefault();
+      const id = document.getElementById("select-bayar-anggota").value;
+      const person = STATE.anggota.find(a => String(a.ID) === String(id));
+      const nominal = document.getElementById("input-bayar-nominal").value;
+      const fileInput = document.getElementById("input-bayar-file");
+
+      if (!person || !fileInput.files.length) return;
+
+      const btn = document.getElementById("btn-submit-kas");
+      btn.disabled = true;
+      btn.textContent = "Mengompres bukti foto...";
+
+      const base64 = await compressImageToBase64(fileInput.files[0]);
+
+      const ok = await postToApi({
+        action: "bayar_kas",
+        id: person.ID,
+        kamar: person.Kamar,
+        nama: person.Nama,
+        nominal: Number(nominal),
+        fileName: fileInput.files[0].name,
+        mimeType: "image/jpeg",
+        fileBase64: base64
+      }, "btn-submit-kas", "Kirim Bukti & Tandai Lunas");
+
+      if (ok) {
+        e.target.reset();
+        closeModal("modal-bayar-kas");
+      }
+    }
+
+    // Submit Galon Habis
+    async function submitGalonHabis(e) {
+      e.preventDefault();
+      const id = document.getElementById("select-pelapor-galon").value;
+      const person = STATE.anggota.find(a => String(a.ID) === String(id));
+      if (!person) return;
+
+      const ok = await postToApi({
+        action: "update_galon",
+        mode: "habis",
+        pelapor: `${person.Nama} (${person.Kamar})`
+      }, "btn-submit-galon-habis", "Konfirmasi Galon Berkurang (-1)");
+
+      if (ok) closeModal("modal-galon-habis");
+    }
+
+    // Submit Galon Restock
+    async function submitGalonRestock(e) {
+      e.preventDefault();
+      const id = document.getElementById("select-restock-pelapor").value;
+      const person = STATE.anggota.find(a => String(a.ID) === String(id));
+      if (!person) return;
+
+      const ok = await postToApi({
+        action: "update_galon",
+        mode: "restock",
+        jumlah: Number(document.getElementById("input-restock-jumlah").value),
+        biaya: Number(document.getElementById("input-restock-biaya").value),
+        pelapor: `${person.Nama} (${person.Kamar})`
+      }, "btn-submit-restock", "Simpan Stok & Potong Kas");
+
+      if (ok) closeModal("modal-galon-restock");
+    }
+
+    // Submit Setrika
+    async function submitSetrika(e) {
+      e.preventDefault();
+      const mode = document.querySelector('input[name="mode_setrika"]:checked').value;
+      const id = document.getElementById("select-setrika-anggota").value;
+      const person = STATE.anggota.find(a => String(a.ID) === String(id));
+      if (!person) return;
+
+      const ok = await postToApi({
+        action: "update_setrika",
+        mode: mode,
+        kamar: person.Kamar,
+        nama: person.Nama
+      }, "btn-submit-setrika", "Simpan Status Setrika");
+
+      if (ok) closeModal("modal-setrika");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+  </script>
+</body>
+</html>
