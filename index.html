@@ -76,7 +76,7 @@
 
     <!-- Status Banners -->
     <div id="bendahara-banner" class="hidden bg-amber-400 text-slate-950 text-[11px] font-bold px-4 py-1.5 flex items-center justify-between">
-      <span>🔓 Mode Bendahara Aktif (Bukti & Pengeluaran Terbuka)</span>
+      <span>🔓 Mode Bendahara Aktif (Isi Galon, Bukti & Pengeluaran Terbuka)</span>
       <button onclick="logoutBendahara()" class="underline font-extrabold">Kunci</button>
     </div>
     <div id="loading-bar" class="hidden bg-indigo-600 text-white text-xs font-medium px-4 py-1.5 flex items-center justify-between">
@@ -116,8 +116,8 @@
                 <button onclick="openModal('modal-galon-habis')" class="flex-1 py-1.5 px-2 rounded-lg bg-rose-50 dark:bg-rose-950/70 hover:bg-rose-100 text-rose-600 dark:text-rose-300 text-[11px] font-bold transition active:scale-95">
                   Habis (-1)
                 </button>
-                <button onclick="openModal('modal-galon-restock')" class="py-1.5 px-2.5 rounded-lg bg-sky-50 dark:bg-sky-950/70 hover:bg-sky-100 text-sky-600 dark:text-sky-300 text-[11px] font-bold transition active:scale-95">
-                  +Isi
+                <button onclick="openModalGalonRestockProtected()" id="btn-galon-restock" class="py-1.5 px-2.5 rounded-lg bg-sky-50 dark:bg-sky-950/70 hover:bg-sky-100 text-sky-600 dark:text-sky-300 text-[11px] font-bold transition active:scale-95">
+                  🔒 +Isi
                 </button>
               </div>
               <a href="https://docs.google.com/forms/d/e/1FAIpQLSfLEMeSqfKZ6teAcF4Gs09QQewlm2r68cbffjAEl1NX0RT0PA/viewform" target="_blank"
@@ -127,7 +127,7 @@
             </div>
           </div>
 
-          <!-- Widget Setrika (Nomor Kamar -> Nama Peminjam -> Durasi -> Chat WA & Konfirmasi Kembali) -->
+          <!-- Widget Setrika -->
           <div id="card-home-setrika" class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border shadow-xs flex flex-col justify-between transition-colors">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -248,7 +248,6 @@
           </div>
         </div>
 
-        <!-- Riwayat Peminjaman Setrika -->
         <div class="space-y-2">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">Riwayat Pemakaian Setrika</h3>
           <div id="list-riwayat-setrika" class="space-y-2"></div>
@@ -449,7 +448,7 @@
       </div>
     </div>
 
-    <!-- Modal Galon Restock -->
+    <!-- Modal Galon Restock (Khusus Bendahara) -->
     <div id="modal-galon-restock" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
@@ -468,13 +467,13 @@
             </div>
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-sky-600 text-white text-xs font-extrabold">
-            Simpan Stok Galon Baru
+            Simpan Stok & Potong Kas
           </button>
         </form>
       </div>
     </div>
 
-    <!-- Modal Setrika (Pinjam & Konfirmasi Pengembalian) -->
+    <!-- Modal Setrika -->
     <div id="modal-setrika" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
@@ -581,10 +580,14 @@
       const isAuth = Boolean(BENDAHARA_PIN);
       document.getElementById("bendahara-banner").classList.toggle("hidden", !isAuth);
       const btn = document.getElementById("btn-bendahara");
+      const btnGalonIsi = document.getElementById("btn-galon-restock");
+
       if (isAuth) {
         btn.classList.add("bg-amber-100", "text-amber-700", "dark:bg-amber-950", "dark:text-amber-300");
+        if (btnGalonIsi) btnGalonIsi.textContent = "+Isi";
       } else {
         btn.classList.remove("bg-amber-100", "text-amber-700", "dark:bg-amber-950", "dark:text-amber-300");
+        if (btnGalonIsi) btnGalonIsi.textContent = "🔒 +Isi";
       }
       renderKas();
     }
@@ -614,6 +617,15 @@
       }
     }
 
+    function openModalGalonRestockProtected() {
+      if (BENDAHARA_PIN) {
+        openModal("modal-galon-restock");
+      } else {
+        pendingActionAfterPin = () => openModal("modal-galon-restock");
+        openModal("modal-pin");
+      }
+    }
+
     async function submitPinBendahara(e) {
       e.preventDefault();
       const pinInput = document.getElementById("input-pin-bendahara").value.trim();
@@ -624,6 +636,7 @@
       try {
         const res = await fetch(API_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "cek_pin", pin: pinInput })
         });
         const json = await res.json();
@@ -723,8 +736,8 @@
 
     // ==================== RENDER LOGISTIK & SETRIKA ====================
     function renderLogistik() {
-      const galon = STATE.logistik.find(x => x.Item === "Galon") || { Stok_Lokasi: 0, Status: "Habis" };
-      const setrika = STATE.logistik.find(x => x.Item === "Setrika") || { Stok_Lokasi: "Rak Lorong", Status: "Tersedia", Peminjam_Terakhir: "-" };
+      const galon = STATE.logistik.find(x => String(x.Item).trim().toLowerCase() === "galon") || { Stok_Lokasi: 0, Status: "Habis" };
+      const setrika = STATE.logistik.find(x => String(x.Item).trim().toLowerCase() === "setrika") || { Stok_Lokasi: "Rak Lorong", Status: "Tersedia", Peminjam_Terakhir: "-" };
 
       // Galon
       const stok = Number(galon.Stok_Lokasi) || 0;
@@ -748,7 +761,6 @@
             ? setrika.Peminjam_Terakhir
             : "Siap dipakai di Rak Lorong");
 
-      // Beranda: Nomor Kamar di atas, Nama Peminjam di bawahnya, Durasi, dan Tombol Chat WA
       document.getElementById("val-setrika-lokasi").textContent = isDipakai ? `Kamar ${setrika.Stok_Lokasi}` : "Rak Lorong";
       document.getElementById("val-setrika-peminjam").textContent = isDipakai ? (setrika.Peminjam_Terakhir || "-") : lastUserText;
       document.getElementById("val-setrika-durasi").textContent = isDipakai
@@ -782,7 +794,6 @@
         btnHomeWa.classList.add("hidden");
       }
 
-      // Tab Setrika Detail
       const detailBadge = document.getElementById("setrika-detail-badge");
       if (isOverdue) {
         detailBadge.textContent = "⚠️ LEWAT 2,5 JAM • MUNGKIN LUPA DIKEMBALIKAN";
@@ -809,7 +820,6 @@
         btnWa.classList.add("hidden");
       }
 
-      // Render Riwayat Peminjaman Setrika
       const listRiwayat = document.getElementById("list-riwayat-setrika");
       if (!STATE.riwayat_setrika.length) {
         listRiwayat.innerHTML = `<div class="bg-white dark:bg-night-card rounded-2xl p-4 text-center text-xs text-slate-400 border border-slate-100 dark:border-night-border">Belum ada riwayat pemakaian setrika.</div>`;
@@ -1043,7 +1053,7 @@
     }
 
     function openModalSetrika() {
-      const setrika = STATE.logistik.find(x => x.Item === "Setrika") || { Status: "Tersedia" };
+      const setrika = STATE.logistik.find(x => String(x.Item).trim().toLowerCase() === "setrika") || { Status: "Tersedia" };
       const isDipakai = String(setrika.Status).trim() === "Dipakai";
       const durasi = isDipakai ? hitungDurasiSetrika(setrika.Waktu_Update) : { menit: 0, teks: "" };
 
@@ -1191,40 +1201,55 @@
       }).then(ok => { if (ok) showToast("Pengeluaran kas tersimpan!"); });
     }
 
-    function submitGalonHabis() {
-      const galon = STATE.logistik.find(x => x.Item === "Galon");
-      if (galon) {
+    async function submitGalonHabis() {
+      let galon = STATE.logistik.find(x => String(x.Item).trim().toLowerCase() === "galon");
+      if (!galon) {
+        galon = { Item: "Galon", Stok_Lokasi: 0, Status: "Habis", Waktu_Update: "Baru saja" };
+        STATE.logistik.push(galon);
+      } else {
         galon.Stok_Lokasi = Math.max(0, (Number(galon.Stok_Lokasi) || 0) - 1);
         galon.Status = galon.Stok_Lokasi > 0 ? "Tersedia" : "Habis";
         galon.Waktu_Update = "Baru saja";
-        localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
-        renderLogistik();
       }
+      localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
+      renderLogistik();
+
       closeModal("modal-galon-habis");
-      showToast("Stok galon berkurang (-1)");
-      postToApi({ action: "update_galon", mode: "habis" });
+      showToast("Memperbarui stok galon...");
+      const ok = await postToApi({ action: "update_galon", mode: "habis" });
+      if (ok) showToast("Stok galon diperbarui!");
     }
 
-    function submitGalonRestock(e) {
+    async function submitGalonRestock(e) {
       e.preventDefault();
+      if (!BENDAHARA_PIN) {
+        showToast("Hanya Bendahara yang bisa mengisi stok galon!");
+        return;
+      }
       const jumlah = Number(document.getElementById("input-restock-jumlah").value);
       const biaya = Number(document.getElementById("input-restock-biaya").value);
 
-      const galon = STATE.logistik.find(x => x.Item === "Galon");
-      if (galon) {
+      let galon = STATE.logistik.find(x => String(x.Item).trim().toLowerCase() === "galon");
+      if (!galon) {
+        galon = { Item: "Galon", Stok_Lokasi: jumlah, Status: "Tersedia", Waktu_Update: "Baru saja" };
+        STATE.logistik.push(galon);
+      } else {
         galon.Stok_Lokasi = (Number(galon.Stok_Lokasi) || 0) + jumlah;
         galon.Status = "Tersedia";
         galon.Waktu_Update = "Baru saja";
-        renderLogistik();
       }
+      renderLogistik();
+
       if (biaya > 0) {
         STATE.transaksi.unshift({ Timestamp: "Baru saja", Tipe: "Keluar", Keterangan: `Beli ${jumlah} Galon Lorong`, Nominal: -Math.abs(biaya) });
         renderKas();
       }
       localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
       closeModal("modal-galon-restock");
-      showToast("Stok galon ditambahkan!");
-      postToApi({ action: "update_galon", mode: "restock", jumlah, biaya });
+      showToast("Menyimpan stok galon & potong kas...");
+
+      const ok = await postToApi({ action: "update_galon", pin: BENDAHARA_PIN, mode: "restock", jumlah, biaya });
+      if (ok) showToast("Stok galon & potongan kas tersimpan!");
     }
 
     function getLocalNowString() {
@@ -1235,7 +1260,7 @@
 
     async function submitSetrikaPinjam(e) {
       e.preventDefault();
-      const setrika = STATE.logistik.find(x => x.Item === "Setrika");
+      let setrika = STATE.logistik.find(x => String(x.Item).trim().toLowerCase() === "setrika");
       if (setrika && String(setrika.Status).trim() === "Dipakai") {
         showToast("Setrika masih dipakai!");
         return;
@@ -1249,7 +1274,10 @@
       const labelPeminjam = `${person.Nama} (${jamMulai}–${jamSelesai})`;
       const nowLocal = getLocalNowString();
 
-      if (setrika) {
+      if (!setrika) {
+        setrika = { Item: "Setrika", Stok_Lokasi: person.Kamar, Status: "Dipakai", Peminjam_Terakhir: labelPeminjam, Waktu_Update: nowLocal };
+        STATE.logistik.push(setrika);
+      } else {
         setrika.Stok_Lokasi = person.Kamar;
         setrika.Status = "Dipakai";
         setrika.Peminjam_Terakhir = labelPeminjam;
@@ -1276,7 +1304,7 @@
     }
 
     async function submitSetrikaKembali() {
-      const setrika = STATE.logistik.find(x => x.Item === "Setrika");
+      const setrika = STATE.logistik.find(x => String(x.Item).trim().toLowerCase() === "setrika");
       const lastUser = setrika && setrika.Peminjam_Terakhir ? setrika.Peminjam_Terakhir : "Penghuni Lorong";
       if (setrika) {
         setrika.Stok_Lokasi = "Rak Lorong";
