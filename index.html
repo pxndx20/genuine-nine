@@ -51,7 +51,6 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <!-- Mode Bendahara -->
         <button onclick="toggleBendaharaMode()" id="btn-bendahara" title="Mode Bendahara"
           class="p-2 rounded-xl bg-slate-100 dark:bg-night-elevated text-slate-600 dark:text-slate-300 border border-transparent dark:border-night-border hover:text-indigo-600 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -59,7 +58,6 @@
           </svg>
         </button>
 
-        <!-- Dark Mode Toggle -->
         <button onclick="toggleDarkMode()" title="Ganti Tema Gelap/Terang"
           class="p-2 rounded-xl bg-slate-100 dark:bg-night-elevated text-slate-600 dark:text-amber-300 border border-transparent dark:border-night-border transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -67,7 +65,6 @@
           </svg>
         </button>
 
-        <!-- Refresh -->
         <button onclick="fetchData(true)" id="btn-refresh" title="Sinkronkan Data"
           class="p-2 rounded-xl bg-slate-100 dark:bg-night-elevated text-slate-600 dark:text-slate-300 border border-transparent dark:border-night-border hover:text-indigo-600 transition active:scale-95">
           <svg id="icon-refresh" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -98,7 +95,7 @@
       <section id="tab-beranda" class="space-y-4 animate-fade">
         
         <div class="grid grid-cols-2 gap-3">
-          <!-- Widget Galon + Link Pesan Galon -->
+          <!-- Widget Galon -->
           <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -130,7 +127,7 @@
             </div>
           </div>
 
-          <!-- Widget Setrika (Durasi + Rentang Waktu + Riwayat Terakhir Saat Tersedia) -->
+          <!-- Widget Setrika (Nomor Kamar -> Nama Peminjam -> Durasi -> Chat WA & Konfirmasi Kembali) -->
           <div id="card-home-setrika" class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border shadow-xs flex flex-col justify-between transition-colors">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -141,15 +138,19 @@
                 </span>
                 <span id="badge-setrika" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-night-elevated text-slate-500 dark:text-slate-400">Memuat</span>
               </div>
-              <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Posisi Setrika</p>
-              <h2 id="val-setrika-lokasi" class="text-lg font-extrabold mt-0.5 text-slate-900 dark:text-white truncate">...</h2>
-              <p id="val-setrika-durasi" class="text-[10px] font-bold text-amber-600 dark:text-amber-300 mt-0.5 truncate"></p>
-              <p id="val-setrika-meta" class="text-[10px] text-slate-400 mt-0.5 line-clamp-2 leading-snug">Memuat...</p>
+              <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Posisi Setrika</p>
+              <h2 id="val-setrika-lokasi" class="text-lg font-extrabold mt-0.5 text-slate-900 dark:text-white leading-tight">...</h2>
+              <p id="val-setrika-peminjam" class="text-[11px] font-bold text-slate-700 dark:text-slate-200 mt-0.5 line-clamp-2 leading-snug">-</p>
+              <p id="val-setrika-durasi" class="text-[10px] font-bold text-amber-600 dark:text-amber-300 mt-1"></p>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-night-border">
+
+            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-night-border space-y-1.5">
               <button onclick="openModalSetrika()" id="btn-home-setrika" class="w-full py-1.5 px-2 rounded-lg bg-indigo-50 dark:bg-night-elevated text-indigo-600 dark:text-indigo-300 border border-transparent dark:border-night-border text-[11px] font-bold transition active:scale-95">
-                Pinjam / Kembalikan
+                Pinjam Setrika
               </button>
+              <a id="btn-home-wa-setrika" href="#" target="_blank" class="hidden block text-center w-full py-1.5 px-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold transition">
+                💬 Chat WA Peminjam
+              </a>
             </div>
           </div>
         </div>
@@ -232,9 +233,9 @@
           <div>
             <span id="setrika-detail-badge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 mb-1">Status</span>
             <h2 id="setrika-detail-lokasi" class="text-2xl font-extrabold text-slate-900 dark:text-white">-</h2>
-            <p id="setrika-detail-durasi" class="text-xs font-extrabold text-rose-600 dark:text-rose-400 mt-1"></p>
-            <p id="setrika-detail-peminjam" class="text-xs text-slate-600 dark:text-slate-300 mt-1 font-medium">-</p>
-            <p id="setrika-detail-waktu" class="text-[11px] text-slate-400 mt-0.5">-</p>
+            <p id="setrika-detail-peminjam" class="text-sm font-bold text-slate-700 dark:text-slate-200 mt-1">-</p>
+            <p id="setrika-detail-durasi" class="text-xs font-extrabold text-amber-600 dark:text-amber-300 mt-1"></p>
+            <p id="setrika-detail-waktu" class="text-[11px] text-slate-400 mt-1">-</p>
           </div>
 
           <div class="pt-2 space-y-2">
@@ -256,8 +257,6 @@
 
       <!-- ==================== TAB 4: ANGGOTA & SR ==================== -->
       <section id="tab-anggota" class="hidden space-y-3 animate-fade">
-        
-        <!-- Highlight Kartu SR Lorong (Muhamad Farhan Samsuri) -->
         <div class="bg-gradient-to-r from-indigo-600 to-violet-700 dark:from-indigo-700 dark:to-night-elevated rounded-2xl p-4 text-white shadow-sm border border-transparent dark:border-indigo-500/30 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md">⭐ Senior Resident Lorong 9</span>
@@ -269,7 +268,6 @@
           </a>
         </div>
 
-        <!-- Search -->
         <div class="relative">
           <input type="text" id="search-anggota" oninput="renderAnggota()" placeholder="Cari nama, kamar, atau prodi..."
             class="w-full bg-white dark:bg-night-card border border-slate-200 dark:border-night-border rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500">
@@ -342,7 +340,6 @@
           <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Kotak Bantuan, Aduan & Curhat</h3>
           <button onclick="closeModal('modal-aduan')" class="text-slate-400 p-1">✕</button>
         </div>
-
         <form onsubmit="submitAduan(event)" class="space-y-3">
           <div>
             <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Kategori</label>
@@ -353,20 +350,17 @@
               <option value="Curhatan / Lainnya">💬 Curhatan / Saran / Lainnya</option>
             </select>
           </div>
-
           <div>
             <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Pengirim (Bisa Anonim)</label>
             <select id="select-aduan-pengirim" class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-white">
               <option value="Anonim">🕵️ Kirim sebagai Anonim</option>
             </select>
           </div>
-
           <div>
             <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">Detail Pesan / Keluhan</label>
             <textarea id="input-aduan-pesan" rows="3" placeholder="Ceritakan kondisi, nomor kamar yang rusak, atau curhatanmu..." required
               class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl p-3 text-xs text-slate-900 dark:text-white"></textarea>
           </div>
-
           <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
             Kirim Laporan / Pesan
           </button>
@@ -480,7 +474,7 @@
       </div>
     </div>
 
-    <!-- Modal Setrika (Dengan Rentang Waktu: Dari Kapan Sampai Kapan) -->
+    <!-- Modal Setrika (Pinjam & Konfirmasi Pengembalian) -->
     <div id="modal-setrika" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="bg-white dark:bg-night-card w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade border border-slate-100 dark:border-night-border">
         <div class="flex items-center justify-between">
@@ -507,7 +501,7 @@
                 class="w-full bg-slate-50 dark:bg-night-elevated border border-slate-200 dark:border-night-border rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
             </div>
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
+          <button type="submit" id="btn-submit-pinjam-setrika" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
             Konfirmasi Pinjam Setrika
           </button>
         </form>
@@ -521,8 +515,8 @@
           <a id="modal-wa-peminjam" href="#" target="_blank" class="block text-center w-full py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
             💬 Hubungi Peminjam via WhatsApp
           </a>
-          <button onclick="submitSetrikaKembali()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-extrabold">
-            ✓ Tandai Setrika Sudah Dikembalikan
+          <button onclick="submitSetrikaKembali()" id="btn-submit-kembali-setrika" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-extrabold">
+            ✓ Konfirmasi Setrika Sudah Dikembalikan
           </button>
         </div>
       </div>
@@ -536,9 +530,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // KONFIGURASI URL & PROFIL SR HIGHLIGHT
-    // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwdxfM9NidBMxyXREHAFqWx3Q5Hl7hPU74lhc2mOMpvZHHlOWPnd8d5gD_OUZQJTLwwhQ/exec";
     
     const SR_INFO = {
@@ -547,12 +538,13 @@
       wa: "6282115376856"
     };
 
-    const BATAS_SETRIKA_MENIT = 150; // 2.5 Jam -> Auto-Reminder Merah
+    const BATAS_SETRIKA_MENIT = 150;
 
     let STATE = { anggota: [], logistik: [], transaksi: [], timeline: [], riwayat_setrika: [], aduan: [] };
     let BENDAHARA_PIN = sessionStorage.getItem("bendahara_pin") || "";
     let currentKasSubtab = "belum";
     let pendingActionAfterPin = null;
+    let isSyncingAction = false;
 
     const formatRp = (num) => "Rp " + Number(num || 0).toLocaleString("id-ID");
 
@@ -576,7 +568,7 @@
       }
       fetchData(false);
 
-      setInterval(renderLogistik, 60000);
+      setInterval(renderLogistik, 30000);
     });
 
     function toggleDarkMode() {
@@ -584,7 +576,7 @@
       localStorage.setItem("theme", isDark ? "dark" : "light");
     }
 
-    // ==================== MODE BENDAHARA (PIN) ====================
+    // ==================== MODE BENDAHARA ====================
     function updateBendaharaUI() {
       const isAuth = Boolean(BENDAHARA_PIN);
       document.getElementById("bendahara-banner").classList.toggle("hidden", !isAuth);
@@ -659,6 +651,7 @@
 
     // ==================== FETCH DATA ====================
     async function fetchData(showNotif = false) {
+      if (isSyncingAction) return;
       const loadingBar = document.getElementById("loading-bar");
       const errorBanner = document.getElementById("error-banner");
       const refreshIcon = document.getElementById("icon-refresh");
@@ -667,7 +660,7 @@
       refreshIcon.classList.add("animate-spin");
 
       try {
-        const res = await fetch(API_URL);
+        const res = await fetch(API_URL + "?t=" + Date.now());
         const json = await res.json();
         if (json.status === "success") {
           STATE = {
@@ -702,9 +695,9 @@
     }
 
     function hitungDurasiSetrika(waktuStr) {
-      if (!waktuStr || waktuStr === "Baru saja") return { menit: 0, teks: "Baru saja dipinjam" };
+      if (!waktuStr) return { menit: 0, teks: "Baru saja" };
       const parsed = new Date(String(waktuStr).replace(" ", "T"));
-      if (isNaN(parsed.getTime())) return { menit: 0, teks: "" };
+      if (isNaN(parsed.getTime())) return { menit: 0, teks: "Baru saja" };
       const diffMenit = Math.max(0, Math.floor((Date.now() - parsed.getTime()) / 60000));
       const jam = Math.floor(diffMenit / 60);
       const mnt = diffMenit % 60;
@@ -715,9 +708,11 @@
     function getWaPeminjamSetrika(setrikaObj) {
       if (!setrikaObj || setrikaObj.Status !== "Dipakai") return "";
       const kamarAktif = String(setrikaObj.Stok_Lokasi || "").trim();
+      const peminjamStr = String(setrikaObj.Peminjam_Terakhir || "").toLowerCase();
+
       const holder = STATE.anggota.find(a =>
         String(a.Kamar).trim() === kamarAktif &&
-        String(setrikaObj.Peminjam_Terakhir || "").includes(a.Nama)
+        peminjamStr.includes(String(a.Nama).toLowerCase())
       ) || STATE.anggota.find(a => String(a.Kamar).trim() === kamarAktif);
 
       if (!holder || !holder.No_WA) return "";
@@ -741,21 +736,21 @@
         ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
         : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300";
 
-      // Setrika + Riwayat Terakhir Saat Tersedia
-      const isDipakai = setrika.Status === "Dipakai";
+      // Setrika
+      const isDipakai = String(setrika.Status).trim() === "Dipakai";
       const durasi = isDipakai ? hitungDurasiSetrika(setrika.Waktu_Update) : { menit: 0, teks: "" };
       const isOverdue = isDipakai && durasi.menit >= BATAS_SETRIKA_MENIT;
 
-      // Cari pemakai terakhir dari riwayat atau dari Peminjam_Terakhir
       const lastHistory = STATE.riwayat_setrika && STATE.riwayat_setrika.length > 0 ? STATE.riwayat_setrika[0] : null;
       const lastUserText = lastHistory
-        ? `Terakhir dipakai: ${lastHistory.Nama} (${lastHistory.Kamar})`
+        ? `Terakhir: ${lastHistory.Nama} (${lastHistory.Kamar})`
         : (setrika.Peminjam_Terakhir && setrika.Peminjam_Terakhir !== "Tersedia di Rak Lorong"
-            ? `Terakhir: ${setrika.Peminjam_Terakhir}`
-            : "Siap digunakan di Rak Lorong");
+            ? setrika.Peminjam_Terakhir
+            : "Siap dipakai di Rak Lorong");
 
+      // Beranda: Nomor Kamar di atas, Nama Peminjam di bawahnya, Durasi, dan Tombol Chat WA
       document.getElementById("val-setrika-lokasi").textContent = isDipakai ? `Kamar ${setrika.Stok_Lokasi}` : "Rak Lorong";
-      document.getElementById("val-setrika-meta").textContent = isDipakai ? (setrika.Peminjam_Terakhir || "-") : lastUserText;
+      document.getElementById("val-setrika-peminjam").textContent = isDipakai ? (setrika.Peminjam_Terakhir || "-") : lastUserText;
       document.getElementById("val-setrika-durasi").textContent = isDipakai
         ? (isOverdue ? `⚠️ ${durasi.teks} (Lupa?)` : `⏱️ ${durasi.teks}`)
         : "";
@@ -776,7 +771,16 @@
         badgeSetrika.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300";
       }
 
-      document.getElementById("btn-home-setrika").textContent = isDipakai ? "Kembalikan Setrika" : "Pinjam Setrika";
+      document.getElementById("btn-home-setrika").textContent = isDipakai ? "Konfirmasi Kembali" : "Pinjam Setrika";
+
+      const waLink = getWaPeminjamSetrika(setrika);
+      const btnHomeWa = document.getElementById("btn-home-wa-setrika");
+      if (isDipakai && waLink) {
+        btnHomeWa.href = waLink;
+        btnHomeWa.classList.remove("hidden");
+      } else {
+        btnHomeWa.classList.add("hidden");
+      }
 
       // Tab Setrika Detail
       const detailBadge = document.getElementById("setrika-detail-badge");
@@ -784,7 +788,7 @@
         detailBadge.textContent = "⚠️ LEWAT 2,5 JAM • MUNGKIN LUPA DIKEMBALIKAN";
         detailBadge.className = "inline-block text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-600 text-white mb-1 animate-pulse";
       } else if (isDipakai) {
-        detailBadge.textContent = "Sedang Digunakan (Terkunci)";
+        detailBadge.textContent = "Sedang Digunakan (Menunggu Pengembalian)";
         detailBadge.className = "inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 mb-1";
       } else {
         detailBadge.textContent = "Tersedia di Rak";
@@ -792,12 +796,11 @@
       }
 
       document.getElementById("setrika-detail-lokasi").textContent = isDipakai ? `Kamar ${setrika.Stok_Lokasi}` : "Rak Lorong";
-      document.getElementById("setrika-detail-durasi").textContent = isDipakai ? `Durasi berjalan: ${durasi.teks}` : "";
       document.getElementById("setrika-detail-peminjam").textContent = isDipakai ? (setrika.Peminjam_Terakhir || "-") : lastUserText;
+      document.getElementById("setrika-detail-durasi").textContent = isDipakai ? `⏱️ Durasi berjalan: ${durasi.teks}` : "";
       document.getElementById("setrika-detail-waktu").textContent = `Update terakhir: ${String(setrika.Waktu_Update || "-").slice(0, 16)}`;
-      document.getElementById("btn-tab-setrika").textContent = isDipakai ? "Kembalikan Setrika ke Rak" : "Pinjam Setrika Sekarang";
+      document.getElementById("btn-tab-setrika").textContent = isDipakai ? "Konfirmasi Setrika Sudah Dikembalikan" : "Pinjam Setrika Sekarang";
 
-      const waLink = getWaPeminjamSetrika(setrika);
       const btnWa = document.getElementById("btn-wa-peminjam-setrika");
       if (isDipakai && waLink) {
         btnWa.href = waLink;
@@ -816,7 +819,8 @@
           return `
             <div class="bg-white dark:bg-night-card rounded-2xl p-3.5 border border-slate-100 dark:border-night-border flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${r.Nama} <span class="text-indigo-600 dark:text-indigo-400">(Kamar ${r.Kamar})</span></p>
+                <p class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">🚪 Kamar ${r.Kamar}</p>
+                <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${r.Nama}</p>
                 <p class="text-[10px] text-slate-400 mt-0.5">Pinjam: ${String(r.Waktu_Pinjam || "").slice(0, 16)}</p>
                 ${r.Waktu_Kembali ? `<p class="text-[10px] text-emerald-600 dark:text-emerald-400">Kembali: ${String(r.Waktu_Kembali).slice(0, 16)}</p>` : ""}
               </div>
@@ -853,7 +857,6 @@
       }).join("");
     }
 
-    // ==================== RENDER KAS (FIX NON-BENDAHARA) ====================
     function renderKas() {
       const totalSaldo = (STATE.transaksi || []).reduce((acc, row) => acc + (Number(row.Nominal) || 0), 0);
       document.getElementById("home-saldo-kas").textContent = formatRp(totalSaldo);
@@ -1041,7 +1044,7 @@
 
     function openModalSetrika() {
       const setrika = STATE.logistik.find(x => x.Item === "Setrika") || { Status: "Tersedia" };
-      const isDipakai = setrika.Status === "Dipakai";
+      const isDipakai = String(setrika.Status).trim() === "Dipakai";
       const durasi = isDipakai ? hitungDurasiSetrika(setrika.Waktu_Update) : { menit: 0, teks: "" };
 
       const title = document.getElementById("modal-setrika-title");
@@ -1049,11 +1052,11 @@
       const boxDipakai = document.getElementById("box-setrika-dipakai");
 
       if (isDipakai) {
-        title.textContent = "Pengembalian Setrika";
+        title.textContent = "Konfirmasi Pengembalian Setrika";
         formPinjam.classList.add("hidden");
         boxDipakai.classList.remove("hidden");
-        document.getElementById("text-setrika-holder").textContent = `Dipakai oleh ${setrika.Peminjam_Terakhir} (Kamar ${setrika.Stok_Lokasi}).`;
-        document.getElementById("text-setrika-durasi-modal").textContent = `Durasi berjalan: ${durasi.teks}`;
+        document.getElementById("text-setrika-holder").textContent = `Sedang di Kamar ${setrika.Stok_Lokasi} • ${setrika.Peminjam_Terakhir}.`;
+        document.getElementById("text-setrika-durasi-modal").textContent = `⏱️ Durasi berjalan: ${durasi.teks}`;
         const waLink = getWaPeminjamSetrika(setrika);
         const modalWa = document.getElementById("modal-wa-peminjam");
         if (waLink) {
@@ -1066,7 +1069,6 @@
         title.textContent = "Pinjam Setrika";
         formPinjam.classList.remove("hidden");
         boxDipakai.classList.add("hidden");
-        // Isi default jam sekarang s.d. +1 jam
         const now = new Date();
         const later = new Date(now.getTime() + 60 * 60000);
         document.getElementById("input-setrika-mulai").value = now.toTimeString().slice(0, 5);
@@ -1099,18 +1101,25 @@
     }
 
     async function postToApi(payload) {
+      isSyncingAction = true;
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
         const json = await res.json();
+        isSyncingAction = false;
         if (json.status === "success") {
-          fetchData(false);
+          await fetchData(false);
           return true;
         } else {
-          showToast(json.message || "Gagal menyimpan.");
-          fetchData(false);
+          showToast(json.message || "Gagal menyimpan ke server.");
+          await fetchData(false);
           return false;
         }
       } catch (err) {
+        isSyncingAction = false;
         showToast("Koneksi terganggu, coba refresh.");
         return false;
       }
@@ -1132,6 +1141,7 @@
 
       person.Tunggakan = (Number(person.Tunggakan) || 0) - nominal;
       STATE.transaksi.unshift({ Timestamp: "Baru saja", Tipe: "Masuk", Keterangan: `Kas ${person.Kamar} - ${person.Nama}`, Nominal: nominal });
+      localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
       renderAll();
 
       btn.disabled = false;
@@ -1169,6 +1179,7 @@
       }
 
       STATE.transaksi.unshift({ Timestamp: "Baru saja", Tipe: "Keluar", Keterangan: ket, Nominal: -Math.abs(nominal) });
+      localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
       renderKas();
       e.target.reset();
       closeModal("modal-pengeluaran");
@@ -1186,6 +1197,7 @@
         galon.Stok_Lokasi = Math.max(0, (Number(galon.Stok_Lokasi) || 0) - 1);
         galon.Status = galon.Stok_Lokasi > 0 ? "Tersedia" : "Habis";
         galon.Waktu_Update = "Baru saja";
+        localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
         renderLogistik();
       }
       closeModal("modal-galon-habis");
@@ -1209,15 +1221,22 @@
         STATE.transaksi.unshift({ Timestamp: "Baru saja", Tipe: "Keluar", Keterangan: `Beli ${jumlah} Galon Lorong`, Nominal: -Math.abs(biaya) });
         renderKas();
       }
+      localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
       closeModal("modal-galon-restock");
       showToast("Stok galon ditambahkan!");
       postToApi({ action: "update_galon", mode: "restock", jumlah, biaya });
     }
 
-    function submitSetrikaPinjam(e) {
+    function getLocalNowString() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    async function submitSetrikaPinjam(e) {
       e.preventDefault();
       const setrika = STATE.logistik.find(x => x.Item === "Setrika");
-      if (setrika && setrika.Status === "Dipakai") {
+      if (setrika && String(setrika.Status).trim() === "Dipakai") {
         showToast("Setrika masih dipakai!");
         return;
       }
@@ -1228,50 +1247,54 @@
       if (!person) return;
 
       const labelPeminjam = `${person.Nama} (${jamMulai}–${jamSelesai})`;
-      const nowIso = new Date().toISOString().slice(0, 19).replace("T", " ");
+      const nowLocal = getLocalNowString();
 
       if (setrika) {
         setrika.Stok_Lokasi = person.Kamar;
         setrika.Status = "Dipakai";
         setrika.Peminjam_Terakhir = labelPeminjam;
-        setrika.Waktu_Update = nowIso;
+        setrika.Waktu_Update = nowLocal;
       }
       STATE.riwayat_setrika.unshift({
-        Waktu_Pinjam: `${nowIso.slice(0, 10)} ${jamMulai}–${jamSelesai}`,
+        Waktu_Pinjam: `${nowLocal.slice(0, 10)} ${jamMulai}–${jamSelesai}`,
         Kamar: person.Kamar,
         Nama: person.Nama,
         Status: "Dipinjam"
       });
+      localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
       renderLogistik();
 
       closeModal("modal-setrika");
-      showToast(`Setrika dipinjam Kamar ${person.Kamar} (${jamMulai}–${jamSelesai})`);
-      postToApi({
+      showToast(`Menyimpan peminjaman Kamar ${person.Kamar}...`);
+      const ok = await postToApi({
         action: "update_setrika",
         mode: "pinjam",
         kamar: person.Kamar,
         nama: labelPeminjam
       });
+      if (ok) showToast(`Setrika tercatat di Kamar ${person.Kamar}!`);
     }
 
-    function submitSetrikaKembali() {
+    async function submitSetrikaKembali() {
       const setrika = STATE.logistik.find(x => x.Item === "Setrika");
       const lastUser = setrika && setrika.Peminjam_Terakhir ? setrika.Peminjam_Terakhir : "Penghuni Lorong";
       if (setrika) {
         setrika.Stok_Lokasi = "Rak Lorong";
         setrika.Status = "Tersedia";
         setrika.Peminjam_Terakhir = `Terakhir: ${lastUser}`;
-        setrika.Waktu_Update = "Baru saja";
+        setrika.Waktu_Update = getLocalNowString();
       }
       if (STATE.riwayat_setrika.length && STATE.riwayat_setrika[0].Status === "Dipinjam") {
         STATE.riwayat_setrika[0].Status = "Dikembalikan";
         STATE.riwayat_setrika[0].Waktu_Kembali = new Date().toTimeString().slice(0, 5);
       }
+      localStorage.setItem("portal_lorong_cache", JSON.stringify(STATE));
       renderLogistik();
 
       closeModal("modal-setrika");
-      showToast("Setrika dikembalikan ke rak!");
-      postToApi({ action: "update_setrika", mode: "kembali" });
+      showToast("Mengonfirmasi pengembalian...");
+      const ok = await postToApi({ action: "update_setrika", mode: "kembali" });
+      if (ok) showToast("Setrika dikonfirmasi kembali ke rak!");
     }
 
     function submitAduan(e) {
